@@ -1,0 +1,108 @@
+{
+  "sourceArchive": "TradeNest_Seller_Onboarding_Updated(1).zip",
+  "note": "Inventory only in Patch 01. Import original image bytes in Patch 02; verify hashes and preserve real catalog image data.",
+  "images": [
+    {
+      "source": "public/apple-icon.png",
+      "target": "apps/web/public/apple-icon.png",
+      "bytes": 2626,
+      "sha256": "da678942d4656a903f61000551cc51c09464d7a223faaae304e8210e1ca19257"
+    },
+    {
+      "source": "public/icon-dark-32x32.png",
+      "target": "apps/web/public/icon-dark-32x32.png",
+      "bytes": 585,
+      "sha256": "8a1570b2955c3748b6844356a7487d88c60f9f1e699e870a3452a3decd1ba03c"
+    },
+    {
+      "source": "public/icon-light-32x32.png",
+      "target": "apps/web/public/icon-light-32x32.png",
+      "bytes": 566,
+      "sha256": "83145e5bb033ace23cd8e7fbb63e7c39733aaf58f8a7280d7800995cced6f7c2"
+    },
+    {
+      "source": "public/icon.svg",
+      "target": "apps/web/public/icon.svg",
+      "bytes": 1304,
+      "sha256": "263f117c0c69a44d3206a5702105c178ebaa164bca325f3c3973a13bd948f1bf"
+    },
+    {
+      "source": "public/placeholder-logo.png",
+      "target": "apps/web/public/placeholder-logo.png",
+      "bytes": 568,
+      "sha256": "d7c39d978af643ba9525de6fb8171e0f834882db4110c82ecad0df3f4f69551a"
+    },
+    {
+      "source": "public/placeholder-logo.svg",
+      "target": "apps/web/public/placeholder-logo.svg",
+      "bytes": 3208,
+      "sha256": "19a9e968f4656d52a4c249b4056117ad109370ba9da51cdc630ddded74cec73b"
+    },
+    {
+      "source": "public/placeholder-user.jpg",
+      "target": "apps/web/public/placeholder-user.jpg",
+      "bytes": 1635,
+      "sha256": "22be067d748175598a5e00123902f5c8332dd7f101de03dfb92ec08d85bb5e53"
+    },
+    {
+      "source": "public/placeholder.jpg",
+      "target": "apps/web/public/placeholder.jpg",
+      "bytes": 1064,
+      "sha256": "14be0c7aa11cca1e78f0966176b286a6d36d00ec64be027775dfeb33d8e2dfdf"
+    },
+    {
+      "source": "public/placeholder.svg",
+      "target": "apps/web/public/placeholder.svg",
+      "bytes": 3253,
+      "sha256": "64badf7aabda0b9630b87020ffb6095cb858ccbcf66b355c2aa08b1063954d3b"
+    },
+    {
+      "source": "public/product-candle-set.png",
+      "target": "apps/web/public/product-candle-set.png",
+      "bytes": 1541482,
+      "sha256": "1214503342dd1c20991a8a51a811267b6d45cedda3c8019744459585a58eebb9"
+    },
+    {
+      "source": "public/product-ceramic-mug.png",
+      "target": "apps/web/public/product-ceramic-mug.png",
+      "bytes": 1732790,
+      "sha256": "aacf622a1be60a33a99286dffbf8611a0319d85ba4347cdc7fefe942a4b72f50"
+    },
+    {
+      "source": "public/product-ceramic-vase.png",
+      "target": "apps/web/public/product-ceramic-vase.png",
+      "bytes": 1390822,
+      "sha256": "9d3b7e02da205af8fe72db43a9565db9910c9abcc0e3a5f5436016de21096c3a"
+    },
+    {
+      "source": "public/product-linen-tote.png",
+      "target": "apps/web/public/product-linen-tote.png",
+      "bytes": 1780545,
+      "sha256": "13a2909f9acfe94c63a238894930de0dc7e6b0a4bdbfe87baa12f68847f4705d"
+    },
+    {
+      "source": "public/product-oak-side-table.png",
+      "target": "apps/web/public/product-oak-side-table.png",
+      "bytes": 1411441,
+      "sha256": "bccda7738170d1ef4a8b627c0e6cf6a790dcdba643bd141d2a46d5c5bf7a818e"
+    },
+    {
+      "source": "public/product-table-lamp.png",
+      "target": "apps/web/public/product-table-lamp.png",
+      "bytes": 1434638,
+      "sha256": "deef319fa9b520b150541b8227c55fcec36e33f0ef11087a74540c31e7dd4339"
+    },
+    {
+      "source": "public/product-woven-throw.png",
+      "target": "apps/web/public/product-woven-throw.png",
+      "bytes": 1758677,
+      "sha256": "dea46ca84f396abbfa18f37d5e61fb2bb03e9f3ba3953505a09d6cdd0b9d1315"
+    },
+    {
+      "source": "public/tradenest-editorial.png",
+      "target": "apps/web/public/tradenest-editorial.png",
+      "bytes": 1428582,
+      "sha256": "442957ffcae33b8516e7905af60dd8bd3799ad32cdff428111dc0fb1c1ba1112"
+    }
+  ]
+}
