@@ -1,12 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { ShieldCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { FormEvent, useState, useSyncExternalStore } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useSession } from '@/components/session-provider';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import { AuthPassword, AuthShell } from '@/components/auth-shell';
 import { Input } from '@/components/ui/input';
 
 // Keep the server-rendered login button disabled until React can intercept the
@@ -40,5 +40,18 @@ export default function LoginPage() {
     finally { setBusy(false); }
   }
 
-  return <main className="mx-auto flex min-h-[70vh] max-w-7xl items-center justify-center px-4 py-12 sm:px-6 lg:px-8"><Card className="w-full max-w-md p-6 sm:p-8"><div className="flex size-11 items-center justify-center rounded-xl bg-[var(--tradenest-navy)] text-white"><ShieldCheck className="size-5" /></div><h1 className="mt-5 text-2xl font-semibold text-[var(--tradenest-navy)]">Sign in to TradeNest</h1><p className="mt-2 text-sm leading-6 text-[var(--tradenest-text-secondary)]">Your tokens stay in secure HttpOnly web-session cookies; browser components do not receive them.</p><form method="post" onSubmit={submit} className="mt-6 grid gap-4"><label className="grid gap-1.5 text-sm font-medium">Email<Input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required /></label><label className="grid gap-1.5 text-sm font-medium">Password<Input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required /></label>{error ? <p role="alert" className="text-sm text-[var(--tradenest-danger)]">{error}</p> : null}<Button type="submit" size="lg" disabled={busy || !hydrated}>{busy ? 'Signing in…' : 'Sign in'}</Button></form><p className="mt-6 text-center text-sm text-[var(--tradenest-text-secondary)]">New here? <Link href="/auth/register" className="font-semibold text-[var(--tradenest-blue)] hover:underline">Buyer account</Link> · <Link href="/auth/register/seller" className="font-semibold text-[var(--tradenest-teal)] hover:underline">Seller account</Link></p></Card></main>;
+  return (
+    <AuthShell mode="login">
+      <form method="post" onSubmit={submit} className="tn-auth-form">
+        <div className="tn-auth-field">
+          <label htmlFor="tn-auth-email">Email address</label>
+          <div className="tn-auth-input-wrap"><span className="tn-auth-input-icon" aria-hidden="true">@</span><Input id="tn-auth-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" placeholder="you@example.com" required /></div>
+        </div>
+        <AuthPassword value={password} onChange={setPassword} />
+        {error ? <p role="alert" className="tn-auth-error">{error}</p> : null}
+        <Button type="submit" size="lg" className="tn-auth-submit" disabled={busy || !hydrated}>{busy ? 'Signing in…' : 'Sign in'} <ArrowRight size={17} aria-hidden="true" /></Button>
+      </form>
+      <p className="tn-auth-alternate">New here? <Link href="/auth/register">Buyer account</Link> · <Link href="/auth/register/seller">Seller account</Link></p>
+    </AuthShell>
+  );
 }

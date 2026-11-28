@@ -1,9 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { Brand } from './brand';
 import { useSession } from './session-provider';
 import { SiteFooter } from './site-footer';
 import { SiteHeader } from './site-header';
@@ -29,7 +27,7 @@ export function ApplicationChrome({ children }: { children: ReactNode }) {
     <div className={workspace ? 'tn-workspace-grid min-h-screen' : 'min-h-screen'}>
       {workspace ? <WorkspaceNav key={workspace.id} user={workspace} pathname={pathname} /> : null}
       <div className="flex min-h-screen min-w-0 flex-col">
-        {workspace ? <WorkspaceTopbar key={`${workspace.id}:${pathname}`} user={workspace} pathname={pathname} /> : auth ? <header className="flex min-h-16 items-center justify-between gap-3 px-4 sm:px-8"><Brand /><Link href="/explore" className="text-sm font-medium text-[var(--tradenest-navy)] hover:underline">Browse marketplace</Link></header> : <SiteHeader />}
+        {workspace ? <WorkspaceTopbar key={`${workspace.id}:${pathname}`} user={workspace} pathname={pathname} /> : auth ? null : <SiteHeader />}
         <div className="min-w-0 flex-1">{children}</div>
         {!workspace && !auth ? <SiteFooter /> : null}
       </div>

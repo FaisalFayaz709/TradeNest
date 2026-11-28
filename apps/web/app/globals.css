@@ -193,3 +193,56 @@ a[href] {
     overscroll-behavior: contain;
   }
 }
+
+/* Auth presentation ported from the prototype; scoped to the existing auth routes. */
+.tn-auth-shell { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(440px, .94fr); background: #fff; }
+.tn-auth-art { position: relative; min-height: 100dvh; overflow: hidden; isolation: isolate; background: #0b2a4a; color: #fff; }
+.tn-auth-art-image { object-fit: cover; object-position: center; z-index: -2; }
+.tn-auth-art-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7,24,42,.65), rgba(8,29,48,.12) 30%, rgba(7,24,42,.86) 100%), linear-gradient(90deg, rgba(8,29,48,.25), transparent 86%); }
+.tn-auth-art-top { position: absolute; top: 36px; left: 8%; right: 8%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.tn-auth-art-top > a { color: #fff; }
+.tn-auth-art-top > a > span:last-child > span { color: #a4e4df; }
+.tn-auth-art-top > span { display: flex; align-items: center; gap: 8px; color: #f7eed9; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.tn-auth-art-top > span svg { color: #d6a84b; flex-shrink: 0; }
+.tn-auth-art-copy { position: absolute; left: 10%; right: 8%; bottom: 14%; max-width: 540px; }
+.tn-auth-eyebrow { display: flex; align-items: center; gap: 9px; color: #d8e9e7; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.tn-auth-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: #d6a84b; }
+.tn-auth-editorial { margin: 22px 0 19px; font-size: clamp(42px, 4.9vw, 76px); line-height: 1.01; letter-spacing: -.055em; font-weight: 500; }
+.tn-auth-editorial em { font-family: Georgia, serif; color: #e8c579; font-weight: 400; }
+.tn-auth-intro { max-width: 400px; font-size: 15px; line-height: 1.75; color: #e1e9ef; }
+.tn-auth-art-foot { position: absolute; bottom: 30px; left: 8%; color: #d2dce4; font-size: 11px; }
+.tn-auth-panel { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 64px 9% 28px; }
+.tn-auth-form-wrap { width: min(100%, 390px); margin-block: auto; }
+.tn-auth-mobile-brand { display: none; align-self: flex-start; }
+.tn-auth-kicker { font-size: 11px; letter-spacing: .14em; font-weight: 700; color: var(--tradenest-teal-ink); }
+.tn-auth-form-wrap h1 { margin: 10px 0 7px; font-size: clamp(26px, 2.3vw, 32px); font-weight: 650; line-height: 1.2; letter-spacing: -.045em; color: var(--tradenest-text); }
+.tn-auth-description { font-size: 14px; line-height: 1.6; color: var(--tradenest-text-secondary); }
+.tn-auth-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 26px 0 21px; border-radius: 10px; background: #f4f6f8; }
+.tn-auth-switch a { padding: 11px 8px; text-align: center; border-radius: 7px; font-size: 13px; font-weight: 600; color: var(--tradenest-text-secondary); }
+.tn-auth-switch a[aria-current=page] { color: var(--tradenest-navy); background: white; box-shadow: 0 1px 4px #1c324218; }
+.tn-auth-role { margin: -3px 0 18px; }
+.tn-auth-role p { font-size: 12px; color: var(--tradenest-text-secondary); margin-bottom: 8px; }
+.tn-auth-role > div { display: flex; gap: 8px; }
+.tn-auth-role a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 15px; border: 1px solid var(--tradenest-border-strong); border-radius: 8px; font-size: 13px; color: var(--tradenest-text-secondary); }
+.tn-auth-role a[aria-current=page] { border-color: var(--tradenest-teal-ink); background: #edfbfa; color: var(--tradenest-teal-ink); }
+.tn-auth-form { display: grid; gap: 16px; }
+.tn-auth-field { display: grid; gap: 7px; font-weight: 600; font-size: 13px; color: #314054; }
+.tn-auth-field input { font-weight: 400; }
+.tn-auth-input-wrap { position: relative; }
+.tn-auth-input-wrap input { padding-inline: 38px 44px; }
+.tn-auth-input-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #64748b; pointer-events: none; font-size: 16px; }
+.tn-auth-password-toggle { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 6px; color: #64748b; }
+.tn-auth-password-toggle:focus-visible { outline: 2px solid var(--tradenest-focus); outline-offset: 1px; }
+.tn-auth-submit { width: 100%; font-size: 14px; }
+.tn-auth-error { padding: 10px 12px; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 8px; color: var(--tradenest-danger); font-size: 13px; overflow-wrap: anywhere; }
+.tn-auth-alternate { margin-top: 18px; text-align: center; font-size: 13px; color: var(--tradenest-text-secondary); }
+.tn-auth-alternate a { color: var(--tradenest-blue); font-weight: 600; }
+.tn-auth-alternate a:hover, .tn-auth-footer a:hover { text-decoration: underline; }
+.tn-auth-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 9px; border-top: 1px solid var(--tradenest-border); margin-top: 25px; padding-top: 15px; color: var(--tradenest-text-secondary); font-size: 11px; }
+.tn-auth-bottom span, .tn-auth-footer a { display: inline-flex; align-items: center; gap: 5px; }
+.tn-auth-bottom svg { color: var(--tradenest-teal-ink); }
+.tn-auth-footer { width: min(100%, 390px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; color: var(--tradenest-text-secondary); font-size: 12px; }
+@media (max-width: 1080px) { .tn-auth-shell { grid-template-columns: minmax(0, 1fr) minmax(400px, 1fr); } .tn-auth-art-top > span { display: none; } }
+@media (max-width: 820px) { .tn-auth-shell { grid-template-columns: minmax(0, 1fr); } .tn-auth-art { min-height: 300px; } .tn-auth-art-top { display: none; } .tn-auth-art-copy { bottom: 30px; left: 6%; right: 6%; } .tn-auth-editorial { font-size: clamp(36px, 6vw, 50px); margin: 10px 0; } .tn-auth-intro { font-size: 13px; } .tn-auth-art-foot { display: none; } .tn-auth-panel { padding: 28px 6% 24px; gap: 24px; } .tn-auth-mobile-brand { display: block; } }
+@media (max-width: 380px) { .tn-auth-art { min-height: 330px; } .tn-auth-eyebrow { font-size: 10px; } }
+@media (min-width: 821px) and (max-height: 680px) { .tn-auth-art { min-height: 680px; } }

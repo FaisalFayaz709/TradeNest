@@ -1,15 +1,20 @@
 'use client';
 
 import Link from 'next/link';
-import { Store } from 'lucide-react';
-import { FormEvent, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { FormEvent, useState, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
 import { useSession } from '@/components/session-provider';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import { AuthPassword, AuthShell } from '@/components/auth-shell';
 import { Input } from '@/components/ui/input';
 
+const subscribeToHydration = () => () => {};
+const hydratedSnapshot = () => true;
+const serverSnapshot = () => false;
+
 export default function SellerRegisterPage() {
+  const hydrated = useSyncExternalStore(subscribeToHydration, hydratedSnapshot, serverSnapshot);
   const router = useRouter();
   const { refresh } = useSession();
   const [name, setName] = useState('');
@@ -29,5 +34,19 @@ export default function SellerRegisterPage() {
     finally { setBusy(false); }
   }
 
-  return <main className="mx-auto flex min-h-[70vh] max-w-7xl items-center justify-center px-4 py-12 sm:px-6 lg:px-8"><Card className="w-full max-w-md p-6 sm:p-8"><div className="flex size-11 items-center justify-center rounded-xl bg-[var(--tradenest-teal)] text-white"><Store className="size-5" /></div><h1 className="mt-5 text-2xl font-semibold text-[var(--tradenest-navy)]">Create a Seller account</h1><p className="mt-2 text-sm leading-6 text-[var(--tradenest-text-secondary)]">This route fixes the public registration role to <strong>SELLER</strong>. Store onboarding happens after the account is created; ADMIN is never public.</p><form onSubmit={submit} className="mt-6 grid gap-4"><label className="grid gap-1.5 text-sm font-medium">Name<Input value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" maxLength={200} required /></label><label className="grid gap-1.5 text-sm font-medium">Email<Input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required /></label><label className="grid gap-1.5 text-sm font-medium">Password<Input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="new-password" minLength={8} required /></label>{error ? <p role="alert" className="text-sm text-[var(--tradenest-danger)]">{error}</p> : null}<Button type="submit" size="lg" disabled={busy}>{busy ? 'Creating seller account…' : 'Create Seller account'}</Button></form><p className="mt-6 text-center text-sm text-[var(--tradenest-text-secondary)]">Shopping instead? <Link href="/auth/register" className="font-semibold text-[var(--tradenest-blue)] hover:underline">Create a Buyer account</Link></p></Card></main>;
+  return (
+    <AuthShell mode="seller">
+      <form method="post" onSubmit={submit} className="tn-auth-form">
+        <label className="tn-auth-field">Name<Input value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" placeholder="e.g. Alex Morgan" maxLength={200} required /></label>
+        <div className="tn-auth-field">
+          <label htmlFor="tn-auth-email">Email address</label>
+          <div className="tn-auth-input-wrap"><span className="tn-auth-input-icon" aria-hidden="true">@</span><Input id="tn-auth-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" placeholder="you@example.com" required /></div>
+        </div>
+        <AuthPassword value={password} onChange={setPassword} registration />
+        {error ? <p role="alert" className="tn-auth-error">{error}</p> : null}
+        <Button type="submit" size="lg" className="tn-auth-submit" disabled={busy || !hydrated}>{busy ? 'Creating seller account…' : 'Create Seller account'} <ArrowRight size={17} aria-hidden="true" /></Button>
+      </form>
+      <p className="tn-auth-alternate">Already registered? <Link href="/auth/login">Sign in</Link></p>
+    </AuthShell>
+  );
 }
