@@ -12,7 +12,7 @@
   --tradenest-gold-light: #fff6df;
   --tradenest-background: #f7f9fc;
   --tradenest-card: #ffffff;
-  --tradenest-border: #e2e8f0;
+  --tradenest-border: #e5eaf0;
   --tradenest-text: #122033;
   --tradenest-text-secondary: #5f6b7a;
   --tradenest-success: #16a34a;
@@ -34,6 +34,79 @@
   --tradenest-radius-control: 10px;
   --tradenest-radius-card: 16px;
   --tradenest-radius-modal: 20px;
+
+  /* Shared prototype palette, with existing accessible text and focus colors. */
+  --background: var(--tradenest-background);
+  --foreground: var(--tradenest-text);
+  --card: var(--tradenest-card);
+  --card-foreground: var(--tradenest-text);
+  --popover: var(--tradenest-card);
+  --popover-foreground: var(--tradenest-text);
+  --primary: var(--tradenest-navy);
+  --primary-foreground: #fff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: var(--tradenest-text);
+  --muted: #f2f5f8;
+  --muted-foreground: var(--tradenest-text-secondary);
+  --accent: #e7f6f5;
+  --accent-foreground: var(--tradenest-teal-ink);
+  --destructive: var(--tradenest-danger);
+  --border: var(--tradenest-border);
+  --input: var(--tradenest-border-strong);
+  --ring: var(--tradenest-focus);
+  --radius: .7rem;
+  --sidebar: #fff;
+  --sidebar-foreground: var(--tradenest-text);
+  --sidebar-primary: var(--tradenest-navy);
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: #edf3f8;
+  --sidebar-accent-foreground: var(--tradenest-navy);
+  --sidebar-border: var(--tradenest-border);
+  --sidebar-ring: var(--tradenest-focus);
+
+  /* Editorial typography and reusable surface/spacing tokens for later pages. */
+  --tn-font-ui: "Inter", Arial, Helvetica, sans-serif;
+  --tn-font-editorial: Georgia, "Times New Roman", serif;
+  --tn-text-muted: #687687;
+  --tn-control-border: #e1e7ee;
+  --tn-shadow-card: 0 2px 12px rgba(11, 42, 74, 0.05);
+  --tn-shadow-raised: 0 12px 32px rgba(11, 42, 74, 0.09);
+  --tn-space-1: 4px;
+  --tn-space-2: 8px;
+  --tn-space-3: 12px;
+  --tn-space-4: 16px;
+  --tn-space-6: 24px;
+  --tn-space-8: 32px;
+}
+
+/* Tailwind v4 color aliases; existing radius utilities remain unchanged. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 * {
@@ -50,7 +123,7 @@ body {
 body {
   background: var(--tradenest-background);
   color: var(--tradenest-text);
-  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-family: var(--tn-font-ui);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
