@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 
 // shadcn/ui CVA badge with blueprint-aligned TradeNest semantic tones.
 export const badgeVariants = cva(
-  'inline-flex min-w-0 max-w-full items-center rounded-full border border-transparent px-2.5 py-1 text-left text-xs font-semibold leading-5 break-words transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tradenest-focus)]',
+  'inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-transparent px-2.5 py-0.5 text-left text-xs font-semibold leading-5 break-words transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tradenest-focus)]',
   {
     variants: {
       variant: {

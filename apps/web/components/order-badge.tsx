@@ -9,5 +9,5 @@ export function OrderBadge({ status }: { status: OrderStatus }) {
       : status === 'DISPUTED' || status === 'PENDING_PAYMENT'
         ? 'warning'
         : 'escrow';
-  return <Badge tone={tone}>{status.replaceAll('_', ' ')}</Badge>;
+  return <Badge tone={tone}><span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-current" />{status.replaceAll('_', ' ')}</Badge>;
 }
