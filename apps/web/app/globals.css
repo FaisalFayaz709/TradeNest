@@ -172,3 +172,24 @@ a[href] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Prototype workspace chrome; existing pages and mobile public navigation remain intact. */
+.tn-workspace-grid {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .tn-workspace-grid {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .tn-workspace-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
