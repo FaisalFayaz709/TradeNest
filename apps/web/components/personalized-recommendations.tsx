@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { useSession } from './session-provider';
 import { ProductCard } from './product-card';
 import { apiData, resolveActiveProducts } from '@/lib/api-client';
@@ -43,14 +44,15 @@ function BuyerRecommendations() {
   const catalogMode = modelVersion === 'catalog-fallback-v1';
   return (
     <section className="tn-market-section" aria-label="Recommended products">
-      <div className="mb-6 flex items-center gap-3">
-        <Sparkles className="size-6 text-[var(--tradenest-teal-ink)]" aria-hidden="true" />
+      <div className="tn-market-heading">
         <div>
-          <h2 className="text-2xl font-semibold text-[var(--tradenest-navy)]">Picked for your browsing</h2>
+          <p className="tn-market-kicker flex items-center gap-2"><Sparkles className="size-4" aria-hidden="true" />{catalogMode ? 'More to explore' : 'Picked for you'}</p>
+          <h2>Thoughtful finds, just for you</h2>
           <p className="mt-1 text-sm text-[var(--tradenest-text-secondary)]">
             {catalogMode ? 'Available products to help you explore.' : 'Suggestions based on your activity on TradeNest.'}
           </p>
         </div>
+        <Link href="/explore" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--tradenest-teal-ink)] hover:underline">See all <ArrowRight className="size-4" aria-hidden="true" /></Link>
       </div>
       <div className="tn-market-product-grid">
         {products.map((product) => <ProductCard key={product.id} product={product} />)}
