@@ -25,21 +25,21 @@ export function HomeMarketPreview() {
   }, []);
 
   return (
-    <aside aria-label="Browse marketplace listings" className="relative min-w-0 overflow-hidden rounded-[1.75rem] border border-white/15 bg-white p-4 text-[var(--tradenest-navy)] shadow-[0_22px_65px_rgba(0,0,0,0.2)] sm:p-6">
+    <aside aria-label="Browse marketplace listings" className="relative min-w-0 overflow-hidden rounded-[var(--tradenest-radius-card)] border border-[var(--tradenest-border)] bg-white p-4 text-[var(--tradenest-navy)] shadow-[var(--tn-shadow-card)] sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--tradenest-border)] pb-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.15em] text-[var(--tradenest-teal-ink)]">From the marketplace</p>
-          <h2 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">Explore real listings</h2>
+          <h2 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">Recently listed finds</h2>
         </div>
         <span className="flex size-10 items-center justify-center rounded-xl bg-[var(--tradenest-teal-light)] text-[var(--tradenest-teal-ink)]"><ShoppingBag className="size-5" aria-hidden="true" /></span>
       </div>
       {products === null ? (
-        <div role="status" aria-live="polite" className="grid gap-3 py-5">
+        <div role="status" aria-live="polite" className="grid gap-3 py-5 sm:grid-cols-2">
           <span className="sr-only">Loading product previews…</span>
           {[0, 1].map((item) => <div key={item} aria-hidden="true" className="flex items-center gap-4 rounded-xl bg-slate-50 p-3"><div className="size-20 shrink-0 animate-pulse rounded-lg bg-slate-200" /><div className="grid flex-1 gap-3"><div className="h-4 w-3/4 animate-pulse rounded bg-slate-200" /><div className="h-4 w-1/3 animate-pulse rounded bg-slate-200" /></div></div>)}
         </div>
       ) : products.length ? (
-        <div className="grid gap-3 py-5">
+        <div className="grid gap-3 py-5 sm:grid-cols-2">
           {products.map((product) => {
             const photo = product.images.find((image) => image.isPrimary) ?? product.images[0];
             return (

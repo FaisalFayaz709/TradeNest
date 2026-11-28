@@ -42,7 +42,7 @@ function BuyerRecommendations() {
   if (!products.length) return null;
   const catalogMode = modelVersion === 'catalog-fallback-v1';
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8" aria-label="Recommended products">
+    <section className="tn-market-section" aria-label="Recommended products">
       <div className="mb-6 flex items-center gap-3">
         <Sparkles className="size-6 text-[var(--tradenest-teal-ink)]" aria-hidden="true" />
         <div>
@@ -52,7 +52,7 @@ function BuyerRecommendations() {
           </p>
         </div>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="tn-market-product-grid">
         {products.map((product) => <ProductCard key={product.id} product={product} />)}
       </div>
     </section>

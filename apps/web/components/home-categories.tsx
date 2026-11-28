@@ -1,10 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight, Boxes } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { apiData } from '@/lib/api-client';
 import type { Category } from '@/lib/api-types';
+import { CategoryEditorial } from './category-editorial';
 
 /** Category labels and IDs come from the live public category API; never hardcoded. */
 export function HomeCategories() {
@@ -35,12 +36,9 @@ export function HomeCategories() {
   return (
     <nav aria-label="Shop by category" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
       {categories.map((category) => (
-        <Link key={category.id} href={`/explore?categoryId=${encodeURIComponent(category.id)}`} className="group flex min-h-28 min-w-0 flex-col justify-between gap-4 rounded-[var(--tradenest-radius-card)] border border-[var(--tradenest-border)] bg-white p-4 shadow-[0_4px_20px_rgba(11,42,74,0.035)] transition hover:-translate-y-0.5 hover:border-[var(--tradenest-teal)] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tradenest-focus)]">
-          <div className="flex items-start justify-between gap-2">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--tradenest-teal-light)] text-[var(--tradenest-teal-ink)]"><Boxes className="size-4" aria-hidden="true" /></span>
-            <ArrowUpRight className="size-4 shrink-0 text-slate-400 transition group-hover:text-[var(--tradenest-teal-ink)]" aria-hidden="true" />
-          </div>
-          <span className="text-sm font-semibold leading-5 text-[var(--tradenest-navy)] [overflow-wrap:anywhere]">{category.name}</span>
+        <Link key={category.id} href={`/explore?categoryId=${encodeURIComponent(category.id)}`} className="group flex min-h-28 min-w-0 flex-col justify-between gap-3 overflow-hidden rounded-[var(--tradenest-radius-card)] border border-[var(--tradenest-border)] bg-white p-2 shadow-[0_4px_20px_rgba(11,42,74,0.035)] transition hover:-translate-y-0.5 hover:border-[var(--tradenest-teal)] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tradenest-focus)]">
+          <CategoryEditorial category={category} />
+          <span className="flex items-center justify-between gap-2 px-2 pb-2 text-sm font-semibold leading-5 text-[var(--tradenest-navy)] [overflow-wrap:anywhere]">{category.name}<ArrowUpRight className="size-4 shrink-0 text-[var(--tradenest-teal-ink)]" aria-hidden="true" /></span>
         </Link>
       ))}
     </nav>

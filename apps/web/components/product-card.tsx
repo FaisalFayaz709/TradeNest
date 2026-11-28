@@ -11,7 +11,7 @@ import { useSession } from './session-provider';
 import { Card } from './ui/card';
 
 /** Product information is read from the public catalog; cart mutations remain backend-validated. */
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, categoryName }: { product: Product; categoryName?: string }) {
   const { user } = useSession();
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -46,28 +46,27 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <Card className="group flex h-full min-w-0 flex-col overflow-hidden transition-shadow duration-200 hover:shadow-[0_14px_36px_rgba(11,42,74,0.11)]">
-      <Link href={productUrl} aria-label={`View ${product.name}`} className="relative block aspect-[4/3] overflow-hidden bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tradenest-focus)]">
-        {image ? (
-          // Seller media URLs may come from multiple hosts; do not enable an unrestricted optimization proxy.
-          <Image src={image.url} alt={`${product.name} product photo`} fill sizes="(min-width:1280px) 25vw, (min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" unoptimized className="object-cover transition-transform duration-300 group-hover:scale-[1.04]" />
-        ) : (
-          <div className="flex h-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-50 to-slate-200 text-[var(--tradenest-text-secondary)]"><ImageOff className="size-8" aria-hidden="true" /><span className="text-xs font-medium">Photo coming soon</span></div>
-        )}
-        {!inStock ? <span className="absolute bottom-3 left-3 rounded-full bg-[var(--tradenest-navy)] px-3 py-1 text-xs font-semibold text-white">Out of stock</span> : null}
-      </Link>
-      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
-        <div className="flex min-w-0 items-start justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <Link href={productUrl} className="line-clamp-2 min-h-10 break-words text-sm font-semibold leading-5 text-[var(--tradenest-navy)] hover:text-[var(--tradenest-blue)] hover:underline sm:text-base sm:leading-6">{product.name}</Link>
-            <p className="mt-2 break-words text-lg font-bold tracking-tight text-[var(--tradenest-navy)]">{formatMoney(product.price, product.currency)}</p>
-          </div>
-          <button type="button" aria-label={`Save ${product.name} to wishlist`} disabled={busy} onClick={() => void addToWishlist()} className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--tradenest-border-strong)] bg-white text-[var(--tradenest-text-secondary)] transition-colors hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tradenest-focus)] disabled:cursor-not-allowed disabled:opacity-50"><Heart className="size-5" aria-hidden="true" /></button>
+    <Card className="tn-market-product-card group flex h-full min-w-0 flex-col overflow-hidden">
+      <div className="relative">
+        <Link href={productUrl} aria-label={`View ${product.name}`} className="tn-market-product-image focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--tradenest-focus)]">
+          {image ? (
+            // Preserve the seller-media boundary: do not enable unrestricted remote optimization.
+            <Image src={image.url} alt={`${product.name} product photo`} fill sizes="(min-width:1280px) 25vw, (min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" unoptimized className="object-cover transition-transform duration-300 group-hover:scale-[1.035]" />
+          ) : (
+            <div className="flex h-full flex-col items-center justify-center gap-2 bg-[#edf3ef] text-[var(--tradenest-text-secondary)]"><ImageOff className="size-8" aria-hidden="true" /><span className="text-xs font-medium">Photo coming soon</span></div>
+          )}
+          {!inStock || product.availableQuantity <= 4 ? <span className="tn-market-product-badge">{inStock ? 'Low stock' : 'Out of stock'}</span> : null}
+        </Link>
+        <button type="button" aria-label={`Save ${product.name} to wishlist`} disabled={busy} onClick={() => void addToWishlist()} className="tn-market-heart focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tradenest-focus)] disabled:cursor-not-allowed disabled:opacity-50"><Heart className="size-5" aria-hidden="true" /></button>
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-4">
+        {categoryName ? <p className="tn-market-card-category">{categoryName}</p> : null}
+        <Link href={productUrl} className="tn-market-card-name line-clamp-2 break-words hover:underline">{product.name}</Link>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[var(--tradenest-border)] pt-3">
+          <p className={`text-xs font-medium ${inStock ? 'text-[var(--tradenest-success-ink)]' : 'text-[var(--tradenest-danger-ink)]'}`}>{inStock ? `${product.availableQuantity} available` : 'Currently unavailable'}</p>
+          <p className="break-words text-base font-bold text-[var(--tradenest-navy)]">{formatMoney(product.price, product.currency)}</p>
         </div>
-        <div className="mt-auto flex min-w-0 flex-col gap-3 pt-5">
-          <p className={`text-xs font-semibold ${inStock ? 'text-[var(--tradenest-success-ink)]' : 'text-[var(--tradenest-danger-ink)]'}`}>{inStock ? `${product.availableQuantity} available` : 'Currently unavailable'}</p>
-          <button type="button" onClick={() => void addToCart()} disabled={busy || !inStock} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[var(--tradenest-radius-control)] bg-[var(--tradenest-navy)] px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--tradenest-blue)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tradenest-focus)] disabled:cursor-not-allowed disabled:opacity-50"><ShoppingBag className="size-4" aria-hidden="true" />{busy ? 'Working…' : 'Add to cart'}</button>
-        </div>
+        <button type="button" onClick={() => void addToCart()} disabled={busy || !inStock} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[var(--tradenest-radius-control)] border border-[var(--tradenest-border-strong)] bg-white px-2 py-2 text-sm font-semibold text-[var(--tradenest-navy)] transition-colors hover:bg-[var(--tradenest-navy)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--tradenest-focus)] disabled:cursor-not-allowed disabled:opacity-50"><ShoppingBag className="size-4 shrink-0" aria-hidden="true" />{busy ? 'Working…' : 'Add to cart'}</button>
         {message ? <p role="status" aria-live="polite" className="mt-3 break-words text-xs leading-5 text-[var(--tradenest-text-secondary)]">{message}</p> : null}
       </div>
     </Card>

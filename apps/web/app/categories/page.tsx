@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Boxes, ChevronRight, LayoutGrid } from 'lucide-react';
+import { ArrowRight, ChevronRight, LayoutGrid } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { PageShell } from '@/components/page-shell';
+import { CategoryEditorial } from '@/components/category-editorial';
 import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/empty-state';
 import { LoadingState } from '@/components/loading-state';
@@ -32,7 +33,7 @@ export default function CategoriesPage() {
   }, [categories]);
 
   return (
-    <PageShell eyebrow="Shop your way" title="Browse categories" description="Explore the TradeNest catalog one category at a time.">
+    <PageShell eyebrow="Shop your way" title="Browse categories" description="Find your corner of the marketplace. Category imagery is illustrative.">
       {error ? <ErrorNotice message={error} /> : null}
       {loading ? <LoadingState label="Loading categories…" /> : !error && categories.length === 0 ? (
         <EmptyState icon={LayoutGrid} title="Categories are on their way" description="There are no categories to browse right now. You can still explore the marketplace." action={<Link href="/explore" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--tradenest-navy)] px-4 py-2 text-sm font-semibold text-white">Browse all products <ArrowRight className="size-4" aria-hidden="true" /></Link>} />
@@ -43,8 +44,8 @@ export default function CategoriesPage() {
             const href = `/explore?categoryId=${encodeURIComponent(category.id)}`;
             return (
               <Card key={category.id} className="flex min-w-0 flex-col p-5 transition-shadow hover:shadow-[0_14px_36px_rgba(11,42,74,0.1)] sm:p-6">
-                <div className="flex items-start gap-4">
-                  <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[var(--tradenest-teal-light)] text-[var(--tradenest-teal-ink)]"><Boxes className="size-6" aria-hidden="true" /></div>
+                <CategoryEditorial category={category} />
+                <div className="mt-3 flex items-start gap-4">
                   <div className="min-w-0 flex-1">
                     <Link href={href} className="inline-flex min-h-11 min-w-0 items-center gap-2 break-words text-lg font-semibold leading-6 text-[var(--tradenest-navy)] hover:underline">{category.name}<ChevronRight className="size-4 shrink-0" aria-hidden="true" /></Link>
                     <p className="mt-1 text-sm text-[var(--tradenest-text-secondary)]">Browse the latest listings</p>
