@@ -389,3 +389,45 @@ a[href] {
 .tn-payment-amount { font: 400 27px/1.25 Georgia,serif; color: #183347; overflow-wrap: anywhere; }
 @container (min-width: 790px) { .tn-checkout-aside { position: sticky; top: 84px; } .tn-payments-layout { grid-template-columns: minmax(240px,.8fr) minmax(0,1.5fr); } }
 @container (max-width: 420px) { .tn-checkout-steps li { flex-direction: column; text-align: center; gap: 5px; padding-inline: 2px; } .tn-checkout-step-number { flex-basis: auto; width: 28px; } }
+
+/* Buyer order history, tracking and account settings — adapted from the editorial prototype. */
+.tn-order-trust { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; padding: 18px; border: 1px solid #dce8e1; border-radius: 10px; background: #eff5ef; color: #34675e; }
+.tn-order-trust > div { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.tn-order-trust svg { width: 23px; height: 23px; flex-shrink: 0; }
+.tn-order-trust strong, .tn-order-trust small { display: block; }
+.tn-order-trust strong { font-size: 14px; color: #304f48; }
+.tn-order-trust small { font-size: 12px; line-height: 1.55; margin-top: 3px; }
+.tn-order-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.tn-order-list-card { border-radius: 10px; }
+.tn-order-icon, .tn-notice-icon { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 9px; background: #edf4ef; color: #36736a; }
+.tn-order-total { font: 400 23px/1.2 Georgia,serif; color: #183347; }
+.tn-order-heading { font: 400 clamp(27px,3vw,38px)/1.2 Georgia,serif; color: #183347; }
+.tn-order-detail h2, .tn-account-card h2 { font: 400 23px/1.25 Georgia,serif; color: #183347; }
+.tn-order-escrow { background: #fffaf0; border-color: #ecdfbf; }
+.tn-order-dispute { border-color: #eadcc6; }
+.tn-order-journey { border-radius: 10px; }
+.tn-order-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px 10px; margin-top: 20px; padding: 0; list-style: none; }
+.tn-order-steps li { display: flex; flex-direction: column; gap: 7px; }
+.tn-order-marker { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #dce5e0; color: #65756e; background: #f4f6f4; font-weight: 600; }
+.tn-order-steps .is-current .tn-order-marker { background: var(--tradenest-navy); color: white; border-color: var(--tradenest-navy); }
+.tn-order-steps .is-complete .tn-order-marker { background: #e0eee7; border-color: #c6dfd3; color: #216a57; }
+.tn-account-layout { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: 20px; }
+.tn-account-nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; border: 1px solid var(--tradenest-border); border-radius: 10px; background: white; }
+.tn-account-nav > button, .tn-account-nav > a { display: flex; align-items: center; gap: 9px; padding: 11px; min-height: 44px; border-radius: 7px; font-size: 13px; font-weight: 500; color: #526371; text-align: left; }
+.tn-account-nav > :is(button,a) > span { flex: 1; }
+.tn-account-nav > :is(button,a):hover, .tn-account-nav > .is-active { background: #edf4f0; color: #17675e; }
+.tn-account-nav > .is-active { font-weight: 650; }
+.tn-account-card { border-radius: 10px; }
+.tn-account-card[hidden] { display: none; }
+.tn-account-avatar { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #e4efe8; color: #34675e; font: 400 24px Georgia,serif; }
+.tn-account-protection { display: inline-flex; gap: 7px; align-items: center; padding: 9px 12px; border-radius: 8px; background: #fff6e3; color: #76591f; font-size: 12px; }
+.tn-account-address { border: 1px solid var(--tradenest-border); border-radius: 8px; }
+.tn-account-address-form, .tn-account-empty { border: 1px solid #e4ebe5; border-radius: 8px; background: #f6f8f5; }
+.tn-account-empty { padding: 14px; font-size: 13px; color: var(--tradenest-text-secondary); }
+.tn-notice-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.tn-notice-card { border-radius: 10px; }
+.tn-notice-card.is-unread { border-color: #a4c6b9; background: #f5faf7; }
+.tn-notice-card.is-unread .tn-notice-icon { background: #dceee5; color: #216a57; }
+@container (min-width: 720px) { .tn-account-layout { grid-template-columns: minmax(170px,220px) minmax(0,1fr); } .tn-account-nav { flex-direction: column; } .tn-order-steps { grid-template-columns: repeat(6,minmax(0,1fr)); } }
+@container (min-width: 790px) { .tn-order-aside { position: sticky; top: 84px; } }
+@media (max-width: 520px) { .tn-order-trust { grid-template-columns: 1fr; } }

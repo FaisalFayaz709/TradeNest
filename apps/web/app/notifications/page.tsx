@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Bell, CheckCheck } from 'lucide-react';
 import { useSession } from '@/components/session-provider';
-import { PageShell } from '@/components/page-shell';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ErrorNotice } from '@/components/error-notice';
@@ -15,14 +15,14 @@ type Notice = { id: string; type: string; title: string; body: string; readAt: s
 export default function NotificationsPage() {
   const { user, loading: sessionLoading } = useSession();
   return (
-    <PageShell eyebrow="Account" title="Notifications" description="Order, payment, delivery, dispute and account activity recorded by TradeNest.">
+    <main className="tn-market-page tn-bag-page tn-notifications-page"><header className="tn-bag-heading"><p className="tn-market-kicker">Your activity</p><h1>Notifications</h1><p>Stay up to date with orders, payments and account activity.</p></header>
       {sessionLoading ? <LoadingState label="Checking session…" /> : !user ? (
-        <Card className="p-6">Sign in to view your notifications.</Card>
+        <Card className="p-6">Sign in to view your notifications. <Link href="/auth/login" className="font-medium underline">Sign in</Link></Card>
       ) : (
         // Remount on account changes so results from another session are never displayed.
         <NotificationsContent key={user.id} />
       )}
-    </PageShell>
+    </main>
   );
 }
 
@@ -85,7 +85,7 @@ function NotificationsContent() {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-end">
+      <div className="tn-notice-toolbar"><p className="text-sm text-[var(--tradenest-text-secondary)]">{loading ? 'Loading activity…' : `${items.filter((item) => !item.readAt).length} unread on this page`}</p>
         <Button variant="outline" disabled={busy || loading || !items.some((item) => !item.readAt)} onClick={() => void action()}>
           <CheckCheck className="mr-2 size-4" /> Mark all read
         </Button>
@@ -96,13 +96,13 @@ function NotificationsContent() {
       ) : (
         <div className="space-y-3">
           {items.map((item) => (
-            <Card key={item.id} className={`p-4 sm:p-5 ${!item.readAt ? 'border-[var(--tradenest-teal)]' : ''}`}>
+            <Card key={item.id} className={`tn-notice-card p-4 sm:p-5 ${!item.readAt ? 'is-unread' : ''}`}>
               <div className="flex flex-wrap items-start justify-between gap-4 sm:flex-nowrap">
-                <div className="min-w-0">
+                <div className="flex min-w-0 gap-3"><span className="tn-notice-icon"><Bell aria-hidden="true" className="size-4" /></span><div className="min-w-0">
                   <h2 className="break-words font-semibold">{item.title}</h2>
                   <p className="mt-1 whitespace-pre-wrap break-words text-sm text-[var(--tradenest-text-secondary)]">{item.body}</p>
                   <p className="mt-2 text-xs text-[var(--tradenest-text-secondary)]">{new Date(item.createdAt).toLocaleString()}</p>
-                </div>
+                </div></div>
                 {!item.readAt ? (
                   <Button variant="outline" size="sm" disabled={busy} onClick={() => void action(item.id)}>Mark read</Button>
                 ) : <span className="text-xs text-slate-400">Read</span>}
