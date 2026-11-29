@@ -35,7 +35,7 @@ export function OrderDetailClient() {
   const params = useParams<{ id: string }>();
   const id = params.id || '';
   return (
-    <main className="mx-auto w-full max-w-7xl px-3 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-12">
+    <main className="tn-market-page tn-bag-page tn-order-detail">
       <BuyerGate>
         <Suspense fallback={<LoadingState label="Loading order…" />}>
           {id ? <Detail key={id} id={id} /> : <ErrorNotice message="Order not found." />}
@@ -149,7 +149,7 @@ function Detail({ id }: { id: string }) {
       <div className="flex min-w-0 flex-col gap-4 border-b border-[var(--tradenest-border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <Link href="/orders" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[var(--tradenest-blue)] hover:underline focus-visible:outline-2 focus-visible:outline-[var(--tradenest-focus)]"><ChevronLeft aria-hidden="true" className="size-4" />All orders</Link>
-          <div className="mt-2 flex flex-wrap items-center gap-3"><h1 className="min-w-0 break-all text-2xl font-semibold tracking-tight text-[var(--tradenest-navy)] sm:text-3xl">{order.orderNumber}</h1><OrderBadge status={order.status} /></div>
+          <div className="mt-2 flex flex-wrap items-center gap-3"><h1 className="tn-order-heading min-w-0 break-all">{order.orderNumber}</h1><OrderBadge status={order.status} /></div>
           <p className="mt-2 text-sm text-[var(--tradenest-text-secondary)]">Placed {new Date(order.createdAt).toLocaleString()}</p>
         </div>
         <div className="flex w-full flex-wrap gap-2 sm:w-auto">
@@ -179,7 +179,7 @@ function Detail({ id }: { id: string }) {
         </Card>
       ) : null}
 
-      <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(290px,360px)] lg:items-start lg:gap-6">
+      <div className="tn-bag-layout tn-order-detail-layout">
         <div className="min-w-0 space-y-5">
           <Card className="min-w-0 p-4 sm:p-5">
             <h2 className="text-lg font-semibold text-[var(--tradenest-navy)]">Items in this order</h2>
@@ -210,13 +210,13 @@ function Detail({ id }: { id: string }) {
           {order.status === 'COMPLETED' ? <ReviewSection order={order} /> : null}
           {['PAID', 'PROCESSING', 'SHIPPED'].includes(order.status) ? <DisputeSection orderId={order.id} dispute={dispute} setDispute={setDispute} /> : null}
         </div>
-        <aside className="min-w-0 space-y-5 lg:sticky lg:top-24">
+        <aside className="tn-order-aside min-w-0 space-y-5">
           <Card className="p-4 sm:p-5">
             <h2 className="text-lg font-semibold text-[var(--tradenest-navy)]">Order summary</h2>
-            <p className="mt-1 text-xs text-[var(--tradenest-text-secondary)]">Authoritative backend totals</p>
+            <p className="mt-1 text-xs text-[var(--tradenest-text-secondary)]">Your order totals</p>
             <div className="mt-4 grid gap-3 text-sm"><Row label="Subtotal" value={formatMoney(order.subtotal, order.currency)} /><Row label="Shipping" value={formatMoney(order.shippingAmount, order.currency)} /><Row label="Discount" value={`− ${formatMoney(order.discountAmount, order.currency)}`} /><div className="my-1 border-t border-[var(--tradenest-border)]" /><Row label="Total" value={formatMoney(order.totalAmount, order.currency)} strong /></div>
           </Card>
-          <Card className="p-4 sm:p-5">
+          <Card className="tn-order-escrow p-4 sm:p-5">
             <div className="flex items-center gap-2"><ShieldCheck aria-hidden="true" className="size-5 text-[var(--tradenest-gold)]" /><h2 className="text-lg font-semibold text-[var(--tradenest-navy)]">Escrow status</h2></div>
             {escrow ? <><div className="mt-4 flex flex-wrap items-center justify-between gap-3"><Badge tone={escrow.status === 'RELEASED' ? 'success' : escrow.status === 'REFUNDED' ? 'danger' : 'escrow'}>{escrow.status.replaceAll('_', ' ')}</Badge><strong>{formatMoney(escrow.amount, order.currency)}</strong></div><EscrowTimeline escrow={escrow} /></> : <p className="mt-3 text-sm leading-6 text-[var(--tradenest-text-secondary)]">Escrow information is not currently available. Funds are held only after backend-verified payment.</p>}
           </Card>
@@ -237,20 +237,20 @@ function OrderJourney({ status }: { status: OrderStatus }) {
   ];
   const currentIndex = steps.findIndex((step) => step.status === status);
   if (currentIndex < 0) {
-    return <Card className="p-4 sm:p-5"><h2 className="text-sm font-semibold text-[var(--tradenest-navy)]">Order update</h2><p className="mt-2 text-sm text-[var(--tradenest-text-secondary)]">Current backend status: <strong>{status.replaceAll('_', ' ')}</strong>. Open the details below for available actions.</p></Card>;
+    return <Card className="p-4 sm:p-5"><h2 className="text-sm font-semibold text-[var(--tradenest-navy)]">Order update</h2><p className="mt-2 text-sm text-[var(--tradenest-text-secondary)]">Current status: <strong>{status.replaceAll('_', ' ')}</strong>. Open the details below for available actions.</p></Card>;
   }
   return (
-    <Card className="min-w-0 p-4 sm:p-5">
+    <Card className="tn-order-journey min-w-0 p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-semibold text-[var(--tradenest-navy)]">Order progress</h2><span className="text-xs text-[var(--tradenest-text-secondary)]">As reported by TradeNest</span></div>
-      <ol className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 lg:grid-cols-6" aria-label="Order progress stages">
+      <ol className="tn-order-steps" aria-label="Order progress stages">
         {steps.map((step, index) => (
-          <li key={step.status} aria-current={index === currentIndex ? 'step' : undefined} className="min-w-0 text-xs">
-            <div className={`mb-2 h-1.5 rounded-full ${index <= currentIndex ? 'bg-[var(--tradenest-teal)]' : 'bg-slate-200'}`} aria-hidden="true" />
+          <li key={step.status} aria-current={index === currentIndex ? 'step' : undefined} className={`min-w-0 text-xs ${index === currentIndex ? 'is-current' : index < currentIndex ? 'is-complete' : ''}`}>
+            <span className="tn-order-marker" aria-hidden="true">{index < currentIndex ? <CheckCircle2 className="size-4" /> : index + 1}</span>
             <span className={index === currentIndex ? 'font-bold text-[var(--tradenest-navy)]' : 'text-[var(--tradenest-text-secondary)]'}>{step.label}</span>
           </li>
         ))}
       </ol>
-      {status === 'PENDING_PAYMENT' ? <p className="mt-4 text-xs leading-5 text-[var(--tradenest-text-secondary)]">Your order is awaiting backend-verified payment; returning from a provider does not mean it is paid.</p> : null}
+      {status === 'PENDING_PAYMENT' ? <p className="mt-4 text-xs leading-5 text-[var(--tradenest-text-secondary)]">Your payment is awaiting verification. Returning from a payment provider does not confirm it.</p> : null}
     </Card>
   );
 }
@@ -277,7 +277,7 @@ function DisputeSection({ orderId, dispute, setDispute }: { orderId: string; dis
     } catch (value) { setError(value instanceof Error ? value.message : 'Could not upload evidence.'); }
     finally { setBusy(false); }
   }
-  if (dispute) return <Card className="p-5"><div className="flex items-center gap-2"><MessageSquareWarning className="size-5 text-amber-600" /><h2 className="text-lg font-semibold text-[var(--tradenest-navy)]">Dispute opened</h2><Badge tone="warning">{dispute.status}</Badge></div><p className="mt-3 text-sm font-medium">{dispute.reason}</p><p className="mt-1 text-sm leading-6 text-[var(--tradenest-text-secondary)]">{dispute.description}</p><p className="mt-3 text-xs text-[var(--tradenest-text-secondary)]">Automatic escrow release is blocked while an active dispute is under review.</p>
+  if (dispute) return <Card className="tn-order-dispute p-5"><div className="flex items-center gap-2"><MessageSquareWarning className="size-5 text-amber-600" /><h2 className="text-lg font-semibold text-[var(--tradenest-navy)]">Dispute opened</h2><Badge tone="warning">{dispute.status}</Badge></div><p className="mt-3 text-sm font-medium">{dispute.reason}</p><p className="mt-1 text-sm leading-6 text-[var(--tradenest-text-secondary)]">{dispute.description}</p><p className="mt-3 text-xs text-[var(--tradenest-text-secondary)]">Automatic escrow release is blocked while an active dispute is under review.</p>
     {dispute.evidence.length ? <div className="mt-3 grid gap-1">{dispute.evidence.map((item) => <a key={item.id} href={item.url} target="_blank" rel="noreferrer" className="text-sm text-[var(--tradenest-blue)] underline">{item.fileName || 'Evidence attachment'}</a>)}</div> : null}
     {dispute.status === 'OPEN' ? <form onSubmit={evidence} className="mt-4 grid gap-3 border-t border-[var(--tradenest-border)] pt-4">
       <label className="grid gap-1 text-sm font-medium">Upload supporting evidence (JPEG, PNG, WebP or PDF; 10 MB max)
@@ -287,11 +287,11 @@ function DisputeSection({ orderId, dispute, setDispute }: { orderId: string; dis
       <Button type="submit" variant="outline" disabled={busy || !file}>{busy ? 'Uploading…' : 'Upload evidence'}</Button>
     </form> : null}
   </Card>;
-  return <Card className="p-5"><div className="flex items-center gap-2"><MessageSquareWarning className="size-5 text-amber-600" /><h2 className="text-lg font-semibold text-[var(--tradenest-navy)]">Open a dispute</h2></div><p className="mt-2 text-xs leading-5 text-[var(--tradenest-text-secondary)]">The backend decides eligibility. Opening an eligible dispute moves escrow into the dispute branch and blocks automatic release.</p><form onSubmit={submit} className="mt-4 grid gap-3"><Input value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Reason" maxLength={255} required /><Textarea value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Describe the issue…" maxLength={5000} required />{error ? <ErrorNotice message={error} /> : null}<Button type="submit" variant="outline" disabled={busy}>{busy ? 'Opening dispute…' : 'Open dispute'}</Button></form></Card>;
+  return <Card className="tn-order-dispute p-5"><div className="flex items-center gap-2"><MessageSquareWarning className="size-5 text-amber-600" /><h2 className="text-lg font-semibold text-[var(--tradenest-navy)]">Open a dispute</h2></div><p className="mt-2 text-xs leading-5 text-[var(--tradenest-text-secondary)]">The backend decides eligibility. Opening an eligible dispute moves escrow into the dispute branch and blocks automatic release.</p><form onSubmit={submit} className="mt-4 grid gap-3"><Input value={reason} onChange={(event) => setReason(event.target.value)} aria-label="Dispute reason" placeholder="Reason" maxLength={255} required /><Textarea value={description} onChange={(event) => setDescription(event.target.value)} aria-label="Describe the issue" placeholder="Describe the issue…" maxLength={5000} required />{error ? <ErrorNotice message={error} /> : null}<Button type="submit" variant="outline" disabled={busy}>{busy ? 'Opening dispute…' : 'Open dispute'}</Button></form></Card>;
 }
 
 function ReviewSection({ order }: { order: Order }) {
   const [selected, setSelected] = useState(order.items[0]?.id || ''); const [rating, setRating] = useState(5); const [comment, setComment] = useState(''); const [result, setResult] = useState<Review | null>(null); const [error, setError] = useState<string | null>(null); const [busy, setBusy] = useState(false);
   async function submit(event: FormEvent) { event.preventDefault(); setBusy(true); setError(null); try { setResult(await jsonData<Review>(`orders/${order.id}/reviews`, 'POST', { orderItemId: selected, rating, ...(comment.trim() ? { comment: comment.trim() } : {}) })); } catch (value) { setError(value instanceof Error ? value.message : 'Could not submit review.'); } finally { setBusy(false); } }
-  return <Card className="p-5"><div className="flex items-center gap-2"><Star className="size-5 text-[var(--tradenest-gold)]" /><h2 className="text-lg font-semibold text-[var(--tradenest-navy)]">Review a completed purchase</h2></div>{result ? <p className="mt-3 text-sm font-medium text-[var(--tradenest-success)]">Review submitted with rating {result.rating}/5. You can choose another purchased item below.</p> : null}<form onSubmit={submit} className="mt-4 grid gap-3"><select value={selected} onChange={(event) => setSelected(event.target.value)} className="h-11 rounded-[var(--tradenest-radius-control)] border border-[var(--tradenest-border)] bg-white px-3 text-sm">{order.items.map((item) => <option key={item.id} value={item.id}>{item.productName}</option>)}</select><label className="text-sm font-medium">Rating <select value={rating} onChange={(event) => setRating(Number(event.target.value))} className="ml-2 rounded-lg border border-[var(--tradenest-border)] bg-white px-2 py-1">{[5,4,3,2,1].map((value) => <option key={value} value={value}>{value}</option>)}</select></label><Textarea value={comment} onChange={(event) => setComment(event.target.value)} placeholder="Optional review comment" />{error ? <ErrorNotice message={error} /> : null}<Button type="submit" variant="outline" disabled={busy}>{busy ? 'Submitting…' : 'Submit verified-purchase review'}</Button></form></Card>;
+  return <Card className="p-5"><div className="flex items-center gap-2"><Star className="size-5 text-[var(--tradenest-gold)]" /><h2 className="text-lg font-semibold text-[var(--tradenest-navy)]">Review a completed purchase</h2></div>{result ? <p className="mt-3 text-sm font-medium text-[var(--tradenest-success)]">Review submitted with rating {result.rating}/5. You can choose another purchased item below.</p> : null}<form onSubmit={submit} className="mt-4 grid gap-3"><select aria-label="Purchased item" value={selected} onChange={(event) => setSelected(event.target.value)} className="h-11 rounded-[var(--tradenest-radius-control)] border border-[var(--tradenest-border)] bg-white px-3 text-sm">{order.items.map((item) => <option key={item.id} value={item.id}>{item.productName}</option>)}</select><label className="text-sm font-medium">Rating <select value={rating} onChange={(event) => setRating(Number(event.target.value))} className="ml-2 rounded-lg border border-[var(--tradenest-border)] bg-white px-2 py-1">{[5,4,3,2,1].map((value) => <option key={value} value={value}>{value}</option>)}</select></label><Textarea value={comment} onChange={(event) => setComment(event.target.value)} aria-label="Review comment" placeholder="Optional review comment" />{error ? <ErrorNotice message={error} /> : null}<Button type="submit" variant="outline" disabled={busy}>{busy ? 'Submitting…' : 'Submit verified-purchase review'}</Button></form></Card>;
 }

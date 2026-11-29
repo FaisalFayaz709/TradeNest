@@ -38,18 +38,18 @@ export function CatalogToolbar({ query, categoryId }: { query: string; categoryI
   }, [categories]);
 
   return (
-    <section aria-label="Refine marketplace results" className="min-w-0 rounded-[var(--tradenest-radius-card)] border border-[var(--tradenest-border)] bg-white p-4 shadow-sm sm:p-5">
+    <section aria-label="Refine marketplace results" className="min-w-0 rounded-[var(--tradenest-radius-card)] border border-[var(--tradenest-border)] bg-[#f4f7f5] p-4 sm:p-5">
       <div className="mb-4 flex flex-wrap items-center gap-2 text-[var(--tradenest-navy)]">
         <SlidersHorizontal className="size-4 text-[var(--tradenest-teal-ink)]" aria-hidden="true" />
-        <h2 className="text-base font-semibold">Find your next purchase</h2>
-        <span className="text-xs text-[var(--tradenest-text-secondary)]">Search and filter live listings</span>
+        <h2 className="text-base font-semibold">Find something lovely</h2>
+        <span className="text-xs text-[var(--tradenest-text-secondary)]">Browse by category or keyword</span>
       </div>
       <form action="/explore" method="GET" role="search" className="grid min-w-0 gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(180px,240px)_auto] sm:items-end">
         <label className="grid min-w-0 gap-1.5 text-sm font-semibold text-[var(--tradenest-text)]" htmlFor="catalog-keywords">
           Search products
           <span className="relative block">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--tradenest-text-secondary)]" aria-hidden="true" />
-            <Input id="catalog-keywords" type="search" name="q" maxLength={200} value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="What are you looking for?" className="pl-10" />
+            <Input id="catalog-keywords" type="search" name="q" maxLength={200} value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Find something lovely" className="pl-10" />
           </span>
         </label>
         <label className="grid min-w-0 gap-1.5 text-sm font-semibold text-[var(--tradenest-text)]" htmlFor="catalog-category">

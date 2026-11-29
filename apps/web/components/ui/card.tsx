@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 
 // shadcn/ui New York-style Card primitives with TradeNest's locked design tokens.
 export const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => <div ref={ref} className={cn('min-w-0 rounded-[var(--tradenest-radius-card)] border border-[var(--tradenest-border)] bg-[var(--tradenest-card)] shadow-[0_8px_30px_rgba(11,42,74,0.05)]', className)} {...props} />,
+  ({ className, ...props }, ref) => <div ref={ref} className={cn('min-w-0 rounded-[var(--tradenest-radius-card)] border border-[var(--tradenest-border)] bg-[var(--tradenest-card)] shadow-[var(--tn-shadow-card)]', className)} {...props} />,
 );
 Card.displayName = 'Card';
 
@@ -13,7 +13,7 @@ export const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
 CardHeader.displayName = 'CardHeader';
 
 export const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement>>(
-  ({ className, ...props }, ref) => <h3 ref={ref} className={cn('min-w-0 break-words text-xl font-semibold leading-snug tracking-tight text-[var(--tradenest-navy)]', className)} {...props} />,
+  ({ className, ...props }, ref) => <h3 ref={ref} className={cn('min-w-0 break-words text-lg font-semibold leading-snug tracking-tight sm:text-xl text-[var(--tradenest-navy)]', className)} {...props} />,
 );
 CardTitle.displayName = 'CardTitle';
 

@@ -52,9 +52,16 @@ test('cart estimates do not replace backend quote or allow unavailable items thr
   assert.doesNotMatch(cart, /paymentSuccess|escrowRelease|mockTotal|fakeShipping/);
 });
 
+const css = source('apps/web/app/globals.css');
+
 test('cart layout adapts and keeps accessible product information', () => {
-  assert.match(cart, /lg:grid-cols-\[minmax\(0,1fr\)_minmax\(290px,360px\)\]/);
-  assert.match(cart, /sm:grid-cols-\[112px_minmax\(0,1fr\)\]/);
+  assert.match(cart, /className="tn-bag-layout"/);
+  assert.match(css, /\.tn-bag-page \{ container-type: inline-size;/);
+  assert.match(css, /\.tn-bag-layout \{[^}]*grid-template-columns: minmax\(0,1fr\)/);
+  assert.match(css, /@container \(min-width: 790px\) \{ \.tn-bag-layout \{ grid-template-columns: minmax\(0,1\.5fr\) minmax\(260px,\.8fr\)/);
+  assert.match(cart, /className="tn-bag-item-grid"/);
+  assert.match(css, /\.tn-bag-item-grid \{[^}]*grid-template-columns: 84px minmax\(0,1fr\)/);
+  assert.match(css, /\.tn-bag-item-grid \{ grid-template-columns: 108px minmax\(0,1fr\)/);
   assert.match(cart, /<Image src=\{image\.url\}/);
   assert.match(cart, /unoptimized/);
   assert.match(cart, /role="group" aria-label=/);
@@ -96,9 +103,12 @@ test('payment flow still redirects only to configured provider and reports pendi
 });
 
 test('checkout is mobile responsive and navigation contains no nested actions', () => {
-  assert.match(checkout, /lg:grid-cols-\[minmax\(0,1fr\)_minmax\(290px,380px\)\]/);
+  assert.match(checkout, /className="tn-bag-layout tn-checkout-layout"/);
+  assert.match(css, /\.tn-bag-layout \{[^}]*grid-template-columns: minmax\(0,1fr\)/);
+  assert.match(css, /@container \(min-width: 790px\) \{ \.tn-bag-layout \{ grid-template-columns: minmax\(0,1\.5fr\) minmax\(260px,\.8fr\)/);
   assert.match(checkout, /sm:grid-cols-2/);
-  assert.match(checkout, /lg:sticky lg:top-24/);
+  assert.match(checkout, /className="min-w-0 tn-checkout-aside"/);
+  assert.match(css, /@container \(min-width: 790px\) \{ \.tn-checkout-aside \{ position: sticky; top: 84px;/);
   assert.match(checkout, /<Button variant="outline" asChild><Link href="\/cart">/);
   assert.match(checkout, /<BuyerGate><CheckoutContent \/><\/BuyerGate>/);
   assert.match(checkout, /disabled=\{busy \|\| !addressId\}/);

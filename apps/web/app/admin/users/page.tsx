@@ -2,11 +2,9 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { AdminShell } from '@/components/admin/admin-shell';
+import { ModerationDirectory, DirectoryStatus, DirectoryAvatar, type DirectoryAction } from '@/components/admin/moderation-directory';
 import { ErrorNotice } from '@/components/error-notice';
 import { LoadingState } from '@/components/loading-state';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { TableScroll } from '@/components/table-scroll';
 import { apiCollection } from '@/lib/api-client';
 import { moderateResource } from '@/lib/admin-moderation';
 import type { UserProfile } from '@/lib/api-types';
@@ -14,7 +12,6 @@ import type { UserProfile } from '@/lib/api-types';
 export default function AdminUsersPage() {
   const [rows, setRows] = useState<UserProfile[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState<string | null>(null);
   const load = useCallback(async () => {
     try { setRows((await apiCollection<UserProfile>('admin/users?page=1&limit=100')).data); }
     catch (error) { setError(error instanceof Error ? error.message : 'Could not load users.'); }
@@ -42,27 +39,33 @@ export default function AdminUsersPage() {
       active = false;
     };
   }, []);
-  async function moderate(user: UserProfile, action: 'suspend' | 'reactivate') {
-    setError(null); setBusy(user.id);
-    try {
-      const changed = await moderateResource<UserProfile>('users', user.id, action);
-      if (changed) await load();
-    } catch (error) { setError(error instanceof Error ? error.message : 'User moderation failed.'); }
-    finally { setBusy(null); }
+  async function moderate(user: UserProfile, action: DirectoryAction, reason: string) {
+    setError(null);
+    if (action === 'delete') throw new Error('Deletion is not supported for this record.');
+    const changed = await moderateResource<UserProfile>('users', user.id, action, reason);
+    if (changed) await load();
   }
   return <AdminShell title="Users" description="Manage accounts with explicit, audited suspension and reactivation. Administrator accounts cannot be moderated here.">
     {error && <ErrorNotice message={error}/>}
-    {!rows ? <LoadingState label="Loading users…"/> :
-      <TableScroll label="Users moderation table"><table className="w-full min-w-[850px] text-left text-sm">
-        <thead className="border-b bg-slate-50 text-xs uppercase"><tr><th className="p-4">User</th><th className="p-4">Role</th><th className="p-4">Status</th><th className="p-4">Verified</th><th className="p-4">Actions</th></tr></thead>
-        <tbody>{rows.map(user => <tr key={user.id} className="border-b last:border-0">
-          <td className="p-4"><p className="font-medium">{user.name}</p><p className="text-xs text-slate-500">{user.email}</p></td>
-          <td className="p-4">{user.role}</td>
-          <td className="p-4"><Badge tone={user.status === 'ACTIVE' ? 'success' : 'warning'}>{user.status}</Badge></td>
-          <td className="p-4">{user.emailVerifiedAt ? 'Yes' : 'No'}</td>
-          <td className="p-4">{user.role !== 'ADMIN' && user.status === 'ACTIVE' && <Button size="sm" variant="danger" disabled={busy === user.id} onClick={() => void moderate(user, 'suspend')}>Suspend</Button>}
-            {user.role !== 'ADMIN' && user.status === 'SUSPENDED' && <Button size="sm" variant="outline" disabled={busy === user.id} onClick={() => void moderate(user, 'reactivate')}>Reactivate</Button>}</td>
-        </tr>)}</tbody>
-      </table></TableScroll>}
+    {!rows ? <LoadingState label="Loading users…"/> : <ModerationDirectory<UserProfile> rows={rows} onAction={moderate}
+
+    noun="User" kind="users" name={row => row.name} id={row => row.id} status={row => row.status}
+    searchText={row => `${row.name} ${row.email} ${row.id} ${row.role}`}
+    identity={row => <div className="flex min-w-0 items-center gap-3"><DirectoryAvatar name={row.name}/><div className="min-w-0 break-words"><p className="font-semibold">{row.name}</p><p className="text-xs text-slate-500">{row.email}</p></div></div>}
+    columns={[
+      {label:'Role',render:row => row.role}, {label:'Status',render:row => <DirectoryStatus status={row.status}/>},
+      {label:'Email verified',render:row => row.emailVerifiedAt ? 'Yes' : 'No'}, {label:'Joined',render:row => new Date(row.createdAt).toLocaleDateString()}
+    ]}
+    details={[
+      {label:'User ID',render:row => row.id}, {label:'Role',render:row => row.role}, {label:'Email verified',render:row => row.emailVerifiedAt ? 'Yes' : 'No'},
+      {label:'Joined',render:row => new Date(row.createdAt).toLocaleDateString()}, {label:'Updated',render:row => new Date(row.updatedAt).toLocaleDateString()}
+    ]}
+    filters={[
+      {value:'all',label:'All accounts',matches:() => true}, {value:'buyers',label:'Buyers',matches:row => row.role === 'BUYER'}, {value:'sellers',label:'Sellers',matches:row => row.role === 'SELLER'},
+      {value:'admins',label:'Admins',matches:row => row.role === 'ADMIN'}, {value:'active',label:'Active',matches:row => row.status === 'ACTIVE'}, {value:'suspended',label:'Suspended',matches:row => row.status === 'SUSPENDED'}, {value:'banned',label:'Banned',matches:row => row.status === 'BANNED'}
+    ]}
+    actions={row => row.role === 'ADMIN' ? [] : row.status === 'ACTIVE' ? ['suspend'] : row.status === 'SUSPENDED' ? ['reactivate'] : []}
+    csv={{headings:['ID','Name','Email','Role','Status','Email verified','Joined'],row:row => [row.id,row.name,row.email,row.role,row.status,row.emailVerifiedAt ?? '',row.createdAt]}}
+    />}
   </AdminShell>;
 }

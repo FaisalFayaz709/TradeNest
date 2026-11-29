@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 export function PageShell({ eyebrow, title, description, children, action }: { eyebrow?: string; title: string; description?: string; children: ReactNode; action?: ReactNode }) {
   return (
-    <main className="mx-auto w-full min-w-0 max-w-7xl px-3 py-6 sm:px-6 sm:py-9 lg:px-8 lg:py-12">
+    <main className="mx-auto w-full min-w-0 max-w-[1380px] px-3 py-6 sm:px-6 sm:py-8 xl:px-8">
       <div className="mb-7 flex min-w-0 flex-col gap-4 sm:mb-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0 max-w-3xl">
           {eyebrow ? <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[var(--tradenest-teal-ink)]">{eyebrow}</p> : null}

@@ -6,6 +6,7 @@ import { Bell, Menu, Search, ShieldCheck, ShoppingBag, Store, UserRound, X } fro
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSession } from './session-provider';
 import { Button } from './ui/button';
+import { Brand } from './brand';
 
 const shopLinks = [
   { href: '/explore', label: 'Explore' },
@@ -82,10 +83,7 @@ function SiteHeaderContent({ pathname }: { pathname: string }) {
   return (
     <header ref={headerRef} className="sticky top-0 z-40 border-b border-[var(--tradenest-border)] bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 w-full min-w-0 max-w-7xl items-center gap-1 px-3 sm:gap-2 sm:px-6 xl:gap-4 xl:px-8">
-        <Link href="/" aria-label="TradeNest home" className={`flex shrink-0 items-center gap-2 rounded-lg font-semibold text-[var(--tradenest-navy)] ${focusClass}`}>
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--tradenest-navy)] text-white"><ShieldCheck className="size-5" aria-hidden="true" /></span>
-          <span className="text-base tracking-tight sm:text-lg">TradeNest</span>
-        </Link>
+        <Brand />
 
         <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
           {links.map((item) => {

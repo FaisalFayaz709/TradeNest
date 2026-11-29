@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
+import Link from 'next/link';
+import { ArrowLeft, ArrowRight, FileText, History, LockKeyhole, MessageSquare, ShieldCheck } from 'lucide-react';
+import '@/components/admin/review-tools.css';
 import { AdminShell } from '@/components/admin/admin-shell';
 import { ErrorNotice } from '@/components/error-notice';
 import { LoadingState } from '@/components/loading-state';
@@ -68,13 +71,15 @@ function DisputeDetail({ id }: { id: string }) {
   }
 
   return (
-    <AdminShell title="Dispute review" description="Resolution is transactional, idempotent, ledger-backed, and audited by the existing backend workflow.">
+    <AdminShell title="Dispute review" description="Review the conversation and evidence before recording an authorized decision." action={<Button asChild variant="outline"><Link href="/admin/disputes"><ArrowLeft size={16}/> Case inbox</Link></Button>}>
       {error ? <ErrorNotice message={error} /> : null}
       {loading ? <LoadingState label="Loading dispute…" /> : !dispute ? (
         <p className="text-sm text-[var(--tradenest-text-secondary)]">Dispute details are not available.</p>
       ) : (
-        <div className="grid gap-5">
-          <Card className="p-4 sm:p-6">
+        <div className="tn-review-page">
+          <div className="tn-review-hero"><p className="tn-review-kicker"><ShieldCheck size={16}/> FAIR RESOLUTION</p><h2>Listen to both sides.<br/><em>Protect every transaction.</em></h2><p>{dispute.status === 'OPEN' ? 'Normal escrow release is blocked while the dispute is open. Review both sides before resolving the case.' : 'A resolution has been recorded by the backend.'}</p><div className="tn-report-meta"><span>Opened {new Date(dispute.openedAt).toLocaleString()}</span><span>{dispute.status}</span></div></div>
+          <nav className="tn-case-nav" aria-label="Case sections"><a href="#case-details"><ShieldCheck size={16}/> Case overview</a><a href="#case-conversation"><MessageSquare size={16}/> Conversation ({dispute.messages.length})</a><a href="#case-evidence"><FileText size={16}/> Evidence ({dispute.evidence.length})</a><a href="#case-history"><History size={16}/> History</a></nav>
+          <Card id="case-details" className="tn-review-panel">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="min-w-0">
                 <h2 className="break-words text-xl font-semibold text-[var(--tradenest-navy)]">{dispute.reason}</h2>
@@ -82,7 +87,10 @@ function DisputeDetail({ id }: { id: string }) {
               </div>
               <Badge tone={dispute.status === 'OPEN' ? 'warning' : 'success'}>{dispute.status}</Badge>
             </div>
-            <p className="mt-5 whitespace-pre-wrap break-words text-sm leading-6">{dispute.description}</p>
+            <dl className="tn-settings-facts"><div><dt>Buyer ID</dt><dd>{dispute.buyerId}</dd></div><div><dt>Seller ID</dt><dd>{dispute.sellerId}</dd></div><div><dt>Case ID</dt><dd>{dispute.id}</dd></div></dl>
+            <p className="whitespace-pre-wrap break-words text-sm leading-6">{dispute.description}</p>
+            <Link className="tn-review-link" href={`/admin/orders/${dispute.orderId}`}>Inspect linked order <ArrowRight size={16}/></Link>
+            <div className="tn-case-lock"><LockKeyhole size={22}/><div><strong>{dispute.status === 'OPEN' ? 'Resolution decision' : 'Resolution recorded'}</strong><p>{dispute.status === 'OPEN' ? 'Review all available evidence before choosing an outcome. Refunds require provider confirmation.' : 'The decision below is read from the current case record.'}</p></div></div>
             {dispute.status === 'OPEN' && refundPending ? (
               <p role="status" className="mt-6 text-sm text-[var(--tradenest-text-secondary)]">
                 Refund requested. Awaiting payment provider confirmation; this dispute is not yet resolved.
@@ -100,27 +108,28 @@ function DisputeDetail({ id }: { id: string }) {
               <p className="mt-5 text-sm font-medium text-[var(--tradenest-navy)]">Resolution: {dispute.resolution?.replaceAll('_', ' ')}</p>
             )}
           </Card>
-          <Card className="p-4 sm:p-6">
-            <h2 className="font-semibold text-[var(--tradenest-navy)]">Conversation</h2>
+          <Card id="case-conversation" className="tn-review-panel"><p className="tn-review-kicker">CASE CONVERSATION</p>
+            <h2>Conversation</h2>
             <div className="mt-4 grid gap-3">
               {dispute.messages.length ? dispute.messages.map((message) => (
-                <div key={message.id} className="min-w-0 rounded-xl bg-slate-50 p-4">
-                  <p className="break-words text-xs text-[var(--tradenest-text-secondary)]">{message.authorId.slice(0, 12)}… · {new Date(message.createdAt).toLocaleString()}</p>
+                <div key={message.id} className="tn-case-message">
+                  <p className="break-words text-xs text-[var(--tradenest-text-secondary)]">{message.authorId === dispute.buyerId ? 'Buyer' : message.authorId === dispute.sellerId ? 'Seller' : 'Participant'} · {message.authorId.slice(0, 12)}… · {new Date(message.createdAt).toLocaleString()}</p>
                   <p className="mt-2 whitespace-pre-wrap break-words text-sm">{message.body}</p>
                 </div>
               )) : <p className="text-sm text-[var(--tradenest-text-secondary)]">No messages.</p>}
             </div>
           </Card>
-          <Card className="p-4 sm:p-6">
-            <h2 className="font-semibold text-[var(--tradenest-navy)]">Evidence</h2>
+          <Card id="case-evidence" className="tn-review-panel"><p className="tn-review-kicker">SUPPORTING DOCUMENTS</p>
+            <h2>Evidence</h2>
             <div className="mt-4 grid gap-2">
               {dispute.evidence.length ? dispute.evidence.map((evidence) => (
-                <a key={evidence.id} href={evidence.url} target="_blank" rel="noreferrer" className="break-all text-sm font-medium text-[var(--tradenest-blue)] hover:underline">
-                  {evidence.fileName || evidence.objectKey}
+                <a key={evidence.id} href={evidence.url} target="_blank" rel="noreferrer" className="tn-case-file">
+                  <FileText size={20}/><span><strong>{evidence.fileName || evidence.objectKey}</strong><small>{new Date(evidence.createdAt).toLocaleString()} · {evidence.mimeType || "Attachment"}</small></span><ArrowRight size={16}/>
                 </a>
               )) : <p className="text-sm text-[var(--tradenest-text-secondary)]">No evidence uploaded.</p>}
             </div>
           </Card>
+          <Card id="case-history" className="tn-review-panel"><p className="tn-review-kicker">RECORDED ACTIVITY</p><h2>Case history</h2><dl className="tn-settings-facts"><div><dt>Opened</dt><dd>{new Date(dispute.openedAt).toLocaleString()}</dd></div><div><dt>Last updated</dt><dd>{new Date(dispute.updatedAt).toLocaleString()}</dd></div>{dispute.resolvedAt && <div><dt>Resolved</dt><dd>{new Date(dispute.resolvedAt).toLocaleString()}</dd></div>}{dispute.resolvedBy && <div><dt>Resolved by</dt><dd>{dispute.resolvedBy}</dd></div>}</dl><p className="tn-review-muted">Timestamps from the current case record, not a complete audit log.</p></Card>
         </div>
       )}
     </AdminShell>

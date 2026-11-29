@@ -84,7 +84,7 @@ test('Existing catalog grid retains API-backed products, pagination, and UI stat
   // Do not assume a particular markup layout: catalog-grid.tsx may carry
   // locally applied hook/lifecycle corrections from the earlier patches.
   assert.match(grid, /apiCollection<Product>/);
-  assert.match(grid, /<ProductCard key=\{product\.id\} product=\{product\} \/>/);
+  assert.match(grid, /<ProductCard key=\{product\.id\} product=\{product\} categoryName=\{categories\.find\(\(category\) => category\.id === product\.categoryId\)\?\.name\} \/>/);
   assert.match(grid, /meta\.totalPages/);
   assert.match(grid, /<LoadingState/);
   assert.match(grid, /<EmptyState/);

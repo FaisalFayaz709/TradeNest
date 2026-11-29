@@ -5,7 +5,7 @@ import { ExploreQueryGrid } from './explore-query';
 
 export default function ExplorePage() {
   return (
-    <PageShell eyebrow="The marketplace" title="Explore products" description="Find something you love from the live TradeNest catalog. Browse by category or search for a particular item.">
+    <PageShell eyebrow="The marketplace" title="Good things, gathered." description="Find your kind of wonderful. Browse by category or search for something specific.">
       <Suspense fallback={<LoadingState label="Loading marketplace…" />}>
         <ExploreQueryGrid />
       </Suspense>

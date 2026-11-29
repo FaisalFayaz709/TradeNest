@@ -20,7 +20,7 @@ test('admin dispute loading does not trigger synchronous React effect setters', 
 
 test('admin dispute resolution preserves backend authority and idempotency', () => {
   assert.match(admin, /if \(!id \|\| busyRef\.current \|\| dispute\?\.status !== 'OPEN'\) return;/);
-  assert.match(admin, /`admin\/disputes\/\$\{id\}\/resolve`, 'POST', \{ resolution \}, \{ 'Idempotency-Key': key \}/);
+  assert.match(admin, /apiRequest<[\s\S]*?>\(\s*`admin\/disputes\/\$\{id\}\/resolve`,\s*\{ method: 'POST', body: JSON\.stringify\(\{ resolution \}\), headers: \{ 'Idempotency-Key': key \} \}/);
   assert.match(admin, /idempotencyKey\(`admin-dispute-\$\{id\}-\$\{resolution\.toLowerCase\(\)\}`\)/);
   assert.match(admin, /setDispute\(await apiData<Dispute>\(`disputes\/\$\{id\}`\)\)/);
   assert.match(admin, /keys\.current\.delete\(resolution\)/);
@@ -45,9 +45,11 @@ test('notifications preserve mark-read API requests and pagination', () => {
 
 test('wishlist uses the existing remote-image convention without suppressing lint', () => {
   assert.match(wishlist, /import Image from 'next\/image'/);
-  assert.match(wishlist, /<Image src=\{product\.images\[0\]\.url\} alt="" fill sizes=/);
+  assert.match(wishlist, /const image = product\?\.images\.find\(\(candidate\) => candidate\.isPrimary\) \?\? product\?\.images\[0\]/);
+  assert.match(wishlist, /<Image src=\{image\.url\} alt=\{product\?\.name \?\? 'Product'\} fill sizes=/);
   assert.match(wishlist, /unoptimized className="object-cover"/);
-  assert.match(wishlist, /relative aspect-\[4\/3\]/);
+  assert.match(wishlist, /className="tn-market-product-image"/);
+  assert.match(source('apps/web/app/globals.css'), /\.tn-market-product-image \{[^}]*position: relative;[^}]*aspect-ratio: 1\.12;/);
   assert.doesNotMatch(wishlist, /<img\b|eslint-disable/);
   assert.match(wishlist, /jsonData\('cart\/items', 'POST', \{ productId, quantity: 1 \}\)/);
 });
