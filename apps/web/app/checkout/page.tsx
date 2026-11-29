@@ -145,7 +145,7 @@ function CheckoutContent() {
             <Button size="lg" className="w-full sm:w-auto" onClick={() => void initiatePayment()} disabled={busy}>
               <CreditCard aria-hidden="true" className="size-4" />{busy ? 'Starting payment…' : 'Continue to payment'}
             </Button>
-            <p className="mt-2 text-xs leading-5 text-[var(--tradenest-text-secondary)]">A payment provider may open in a new page. The order remains pending until verified.</p>
+            <p className="mt-2 text-xs leading-5 text-[var(--tradenest-text-secondary)]">A payment provider may open in a new page. The order remains pending until payment is verified by the backend.</p>
           </div>
         )}
         <div className="mt-7 flex flex-col gap-3 border-t border-[var(--tradenest-border)] pt-5 sm:flex-row">

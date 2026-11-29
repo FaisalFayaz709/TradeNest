@@ -93,7 +93,10 @@ test('payments are isolated per buyer and looked up by exact API ID', () => {
 });
 
 test('payment detail is readable on phones and does not infer escrow status', () => {
-  assert.match(payments, /lg:grid-cols-\[minmax\(260px,340px\)_minmax\(0,1fr\)\]/);
+  assert.match(payments, /className="tn-payments-layout"/);
+  const css = source('apps/web/app/globals.css');
+  assert.match(css, /\.tn-payments-layout \{[^}]*grid-template-columns: minmax\(0,1fr\)/);
+  assert.match(css, /@container \(min-width: 790px\) \{[^\n]*\.tn-payments-layout \{ grid-template-columns: minmax\(240px,\.8fr\) minmax\(0,1\.5fr\)/);
   assert.match(payments, /formatMoney\(payment\.amount, payment\.currency\)/);
   assert.match(payments, /payment\.status === 'SUCCEEDED'/);
   assert.match(payments, /gateway redirect alone does not confirm payment/);

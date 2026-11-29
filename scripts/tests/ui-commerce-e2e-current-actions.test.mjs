@@ -7,17 +7,17 @@ const cart = readFileSync(new URL('../../apps/web/app/cart/page.tsx', import.met
 const checkout = readFileSync(new URL('../../apps/web/app/checkout/page.tsx', import.meta.url), 'utf8');
 
 test('commerce E2E follows the real accessible cart-to-checkout link', () => {
-  assert.match(cart, /<Button[^>]*asChild><Link href="\/checkout">Continue to checkout<\/Link><\/Button>/);
+  assert.match(cart, /<Button[^>]*asChild><Link href="\/checkout">Continue to checkout <ArrowRight[^>]*aria-hidden="true"\s*\/><\/Link><\/Button>/);
   assert.match(commerce, /getByRole\('link', \{ name: 'Continue to checkout' \}\)/);
   assert.doesNotMatch(commerce, /getByRole\('button', \{ name: 'Continue to checkout'/);
   assert.match(commerce, /await expect\(checkoutLink\)\.toBeVisible\(\)/);
 });
 
 test('commerce assertions match the live checkout quote and order creation UI', () => {
-  assert.match(checkout, /title="Review your order"/);
+  assert.match(checkout, /<h1>Review your order<\/h1>/);
   assert.match(commerce, /getByRole\('heading', \{ name: 'Review your order' \}\)/);
-  assert.match(checkout, /The quote does <strong>not<\/strong> reserve stock/);
-  assert.match(commerce, /The quote does not reserve stock/i);
+  assert.match(checkout, /Stock is not reserved until your order is created/);
+  assert.match(commerce, /Stock is not reserved until your order is created/i);
   assert.match(checkout, /Your order has been created/);
   assert.match(commerce, /getByRole\('heading', \{ name: 'Your order has been created' \}\)/);
 });

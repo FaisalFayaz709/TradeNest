@@ -12,7 +12,7 @@ test('homepage prioritizes shopping with a working GET search and buyer routes',
   assert.match(page, /name="q"/);
   assert.match(page, /href="\/explore"/);
   assert.match(page, /href="\/categories"/);
-  assert.match(page, /<CatalogGrid pageSize=\{8\} showCategoryFilter=\{false\} \/>/);
+  assert.match(page, /<CatalogGrid pageSize=\{8\} \/>/);
   assert.doesNotMatch(page, /No browser-declared success|Backend-authoritative checkout|Protected transaction states/);
 });
 
@@ -52,8 +52,11 @@ test('buyer recommendations reset by session identity and keep AI separate from 
 
 test('homepage reflows to a single column on phone and contains no checkout-side mutations', () => {
   const page = source('apps/web/app/page.tsx');
-  assert.match(page, /lg:grid-cols-\[/);
-  assert.match(page, /flex-col gap-2/);
-  assert.match(page, /sm:flex-row/);
+  const css = source('apps/web/app/globals.css');
+  assert.match(page, /className="tn-market-hero"/);
+  assert.match(css, /\.tn-market-hero \{[^}]*grid-template-columns: minmax\(0,1\.02fr\) minmax\(0,\.98fr\)/);
+  assert.match(css, /@media \(max-width: 640px\) \{[^\n]*\.tn-market-hero \{ grid-template-columns: 1fr;/);
+  assert.match(page, /className="tn-market-home-controls"/);
+  assert.match(css, /\.tn-market-home-controls \{[^}]*display: flex; flex-wrap: wrap;/);
   assert.doesNotMatch(page, /jsonData|createPayment|createOrder|releaseEscrow/);
 });

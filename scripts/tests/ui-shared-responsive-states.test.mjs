@@ -46,15 +46,24 @@ test('shared table scroller exposes a keyboard-focusable named region', () => {
   assert.match(text, /Swipe or scroll sideways/);
 });
 
-test('both admin moderation tables retain every column and action inside accessible scroller', () => {
-  for (const [file, minWidth] of [
-    ['apps/web/app/admin/products/page.tsx', '950px'],
-    ['apps/web/app/admin/users/page.tsx', '850px'],
-  ]) {
-    const text = source(file);
-    assert.match(text, /<TableScroll label="[^"]+">/);
-    assert.match(text, /<\/table>\s*<\/TableScroll>/);
-    assert.ok(text.includes(`min-w-[${minWidth}]`));
-    assert.match(text, /onClick=\{\(\) => void moderate/);
+test('all admin moderation tables retain columns and actions inside an accessible scroller', () => {
+  const directory = source('apps/web/components/admin/moderation-directory.tsx');
+  const css = source('apps/web/components/admin/moderation-directory.css');
+  for (const kind of ['products', 'users', 'sellers']) {
+    const text = source(`apps/web/app/admin/${kind}/page.tsx`);
+    assert.match(text, /<ModerationDirectory<[^>]+> rows=\{rows\} onAction=\{moderate\}/);
+    assert.match(text, /columns=\{\[/);
+    assert.match(text, /actions=\{row =>/);
+    assert.match(text, new RegExp(`moderateResource<[^>]+>\\('${kind}',`));
   }
+  assert.match(directory, /<TableScroll label=\{`[^`]+moderation table`\}>/);
+  assert.match(directory, /<\/table><\/TableScroll>/);
+  assert.match(css, /\.tn-ad-table\{[^}]*min-width:760px/);
+  assert.match(directory, /columns\.map\(column => <th scope="col"/);
+  assert.match(directory, /columns\.map\(column => <td/);
+  assert.match(directory, /onClick=\{\(\) => inspect\(row\)\}/);
+  assert.match(directory, /actions\(selected\)\.map/);
+  assert.match(directory, /onSubmit=\{confirm\}/);
+  assert.match(directory, /await onAction\(selected, action, clean\)/);
+  assert.match(directory, /clean\.length < 10 \|\| clean\.length > 500/);
 });

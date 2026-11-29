@@ -62,7 +62,8 @@ test('buyer homepage and product actions use the backend API instead of fabricat
   const home = source('apps/web/app/page.tsx');
   const product = source('apps/web/components/product-card.tsx');
   assert.match(home, /<PersonalizedRecommendations \/>/);
-  assert.match(widget, /user\?\.role === 'BUYER'/);
+  assert.match(widget, /if \(user\?\.role !== 'BUYER'\) return null/);
+  assert.match(widget, /<BuyerRecommendations key=\{user\.id\} \/>/);
   assert.match(widget, /ai\/recommendations\?limit=8/);
   assert.match(widget, /resolveActiveProducts/);
   assert.match(product, /eventType: 'ADD_TO_CART'/);
@@ -73,5 +74,6 @@ test('seller analytics overview and pricing calls are available through web prox
   const proxy = source('apps/web/app/api/tradenest/[...path]/route.ts');
   const insights = source('apps/web/app/seller/ai-insights/page.tsx');
   assert.match(proxy, /seller\\\/analytics\(\?:\\\/\(\?:overview\|revenue\)\)\?/);
-  assert.match(insights, /import \{ apiData, jsonData \} from '@\/lib\/api-client'/);
+  assert.match(insights, /import \{ jsonData \} from '@\/lib\/api-client'/);
+  assert.match(insights, /price-suggestion/);
 });

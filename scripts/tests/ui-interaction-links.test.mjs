@@ -44,6 +44,6 @@ test('button-like navigation links use a single anchor via Button asChild', () =
 test('cart checkout action remains an accessible full-width anchor', () => {
   assert.match(
     source('app/cart/page.tsx'),
-    /<Button\s+size="lg"\s+className="mt-5 w-full"\s+asChild><Link href="\/checkout">Continue to checkout<\/Link><\/Button>/,
+    /<Button\s+size="lg"\s+className="mt-5 w-full"\s+asChild><Link href="\/checkout">Continue to checkout <ArrowRight[^>]*aria-hidden="true"\s*\/><\/Link><\/Button>/,
   );
 });

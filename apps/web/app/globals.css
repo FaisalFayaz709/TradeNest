@@ -12,7 +12,7 @@
   --tradenest-gold-light: #fff6df;
   --tradenest-background: #f7f9fc;
   --tradenest-card: #ffffff;
-  --tradenest-border: #e5eaf0;
+  --tradenest-border: #e2e8f0;
   --tradenest-text: #122033;
   --tradenest-text-secondary: #5f6b7a;
   --tradenest-success: #16a34a;
@@ -178,7 +178,7 @@ a[href] {
   min-width: 0;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .tn-workspace-grid {
     display: grid;
     grid-template-columns: 248px minmax(0, 1fr);

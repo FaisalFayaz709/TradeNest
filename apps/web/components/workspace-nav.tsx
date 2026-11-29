@@ -120,7 +120,7 @@ function NavigationContent({ user, pathname, onNavigate }: NavProps) {
 }
 
 export function WorkspaceNav({ user, pathname }: NavProps) {
-  return <aside className="tn-workspace-sidebar hidden min-w-0 border-r border-[var(--tradenest-border)] bg-white px-4 py-5 lg:block"><NavigationContent user={user} pathname={pathname} /></aside>;
+  return <aside className="tn-workspace-sidebar hidden min-w-0 border-r border-[var(--tradenest-border)] bg-white px-4 py-5 xl:block"><NavigationContent user={user} pathname={pathname} /></aside>;
 }
 
 export function WorkspaceTopbar({ user, pathname }: NavProps) {
@@ -131,7 +131,7 @@ export function WorkspaceTopbar({ user, pathname }: NavProps) {
     <header className="sticky top-0 z-40 border-b border-[var(--tradenest-border)] bg-white" onKeyDown={(event) => { if (event.key === 'Escape' && open) { setOpen(false); menuRef.current?.focus(); } }}>
       <div className="flex min-h-16 min-w-0 items-center justify-between gap-2 px-3 sm:px-6 xl:px-8">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <button ref={menuRef} type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="tn-workspace-mobile-navigation" onClick={() => setOpen(!open)} className={`${iconClass} lg:hidden`}>{open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}</button>
+          <button ref={menuRef} type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="tn-workspace-mobile-navigation" onClick={() => setOpen(!open)} className={`${iconClass} xl:hidden`}>{open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}</button>
           <div className="flex min-w-0 items-center gap-2 text-sm text-[var(--tradenest-text-secondary)]"><span className="hidden sm:inline">Workspace</span><ChevronRight size={14} className="hidden shrink-0 text-slate-400 sm:block" aria-hidden="true" /><span className="truncate font-medium text-[var(--tradenest-navy)]">{current?.label ?? 'Workspace'}</span></div>
         </div>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
@@ -141,7 +141,7 @@ export function WorkspaceTopbar({ user, pathname }: NavProps) {
           <Link href={accountRoutes[user.role]} aria-label="Account settings" className="ml-1 grid size-9 shrink-0 place-items-center rounded-full bg-[#d9e9e8] text-xs font-bold text-[#1e6a68]">{initials(user.name)}</Link>
         </div>
       </div>
-      <div id="tn-workspace-mobile-navigation" hidden={!open} className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-[var(--tradenest-border)] bg-white px-4 py-4 lg:hidden">
+      <div id="tn-workspace-mobile-navigation" hidden={!open} className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-[var(--tradenest-border)] bg-white px-4 py-4 xl:hidden">
         {open ? <NavigationContent user={user} pathname={pathname} onNavigate={() => setOpen(false)} /> : null}
       </div>
     </header>

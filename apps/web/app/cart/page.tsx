@@ -168,13 +168,13 @@ function CartContent() {
         <Button variant="outline" asChild><Link href="/explore">Continue shopping</Link></Button>
       </section>
 
-      <aside aria-label="Cart summary" className="min-w-0 lg:sticky lg:top-24">
+      <aside aria-label="Cart summary" className="min-w-0 tn-checkout-aside">
         <Card className="tn-bag-summary p-5 sm:p-6">
           <h2>Order summary</h2>
           <div className="mt-5 flex items-center justify-between gap-3 border-b border-[var(--tradenest-border)] pb-4 text-sm"><span className="text-[var(--tradenest-text-secondary)]">Items</span><span className="font-medium tabular-nums">{itemCount}</span></div>
           <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3"><span className="text-sm text-[var(--tradenest-text-secondary)]">Estimated subtotal</span><strong className="break-words text-xl text-[var(--tradenest-navy)]">{estimate && !containsUnavailable ? formatMoney(estimate.amount, estimate.currency) : 'Calculated at checkout'}</strong></div>
           <div className="tn-bag-summary-row"><span>Shipping &amp; discounts</span><span>At checkout</span></div>
-          <p className="mt-3 text-xs leading-5 text-[var(--tradenest-text-secondary)]">Your final total and availability are confirmed at checkout.</p>
+          <p className="mt-3 text-xs leading-5 text-[var(--tradenest-text-secondary)]">This is not your final total. Prices and availability are confirmed at checkout.</p>
           {containsUnavailable ? <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="status">Remove unavailable items or reduce quantities before continuing.</p> : null}
           {mixedSellers ? <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="status">Checkout supports one seller per order. Keep items from one seller in your bag before continuing.</p> : null}
           {containsUnavailable || mixedSellers || busyId !== null
