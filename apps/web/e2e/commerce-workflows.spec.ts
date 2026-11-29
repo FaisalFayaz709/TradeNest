@@ -110,6 +110,7 @@ async function createSellerProduct(page: Page): Promise<ProductPayload> {
 
 async function ensureBuyerAddress(page: Page) {
   await page.goto('/profile');
+  await page.getByRole('button', { name: 'Addresses', exact: true }).click();
   await page.getByPlaceholder('Label (Home, Office)').fill('E2E Home');
   await page.getByPlaceholder('Recipient').fill('E2E Buyer');
   await page.getByPlaceholder('Address line 1').fill('100 Test Avenue');
@@ -136,7 +137,7 @@ async function buyProduct(page: Page, product: ProductPayload): Promise<{ order:
   await expect(checkoutLink).toBeVisible();
   await checkoutLink.click();
   await expect(page.getByRole('heading', { name: 'Review your order' })).toBeVisible();
-  await expect(page.getByText(/The quote does not reserve stock/i)).toBeVisible();
+  await expect(page.getByText(/Stock is not reserved until your order is created/i)).toBeVisible();
 
   const checkoutResponse = page.waitForResponse((response) => response.url().endsWith('/api/tradenest/checkout') && response.request().method() === 'POST');
   await page.getByRole('button', { name: 'Create order' }).click();

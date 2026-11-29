@@ -6,7 +6,7 @@ const src = (name) => readFileSync(resolve(root, name), 'utf8');
 const checks = [
   ['Origin guard is implemented in the web boundary', 'apps/web/lib/mutation-origin.ts', /function isSameOriginMutation/],
   ['Write-route proxy is guarded', 'apps/web/app/api/tradenest/[...path]/route.ts', /rejectCrossOriginMutation\(request\)/],
-  ['Test helper refuses production activation', 'apps/web/app/api/__e2e/session/route.ts', /NODE_ENV === 'production'/],
+  ['Test helper refuses production activation', 'apps/web/app/api/%5F_e2e/session/route.ts', /NODE_ENV === 'production'/],
   ['Default security response headers', 'apps/api/src/main.ts', /X-Content-Type-Options/],
   ['Security negative tests', 'scripts/tests/security-guards.test.mjs', /cross-origin web mutation is rejected/],
   ['Security browser security scenarios', 'apps/web/e2e/security-security-boundaries.spec.ts', /malicious origin/],
