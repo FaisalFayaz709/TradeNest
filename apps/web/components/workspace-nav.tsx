@@ -84,13 +84,13 @@ function NavigationContent({ user, pathname, onNavigate }: NavProps) {
 
   function navLink({ href, label, icon: Icon }: WorkspaceLink) {
     const active = current?.href === href;
-    return <Link key={href} href={href} onClick={onNavigate} aria-current={active ? 'page' : undefined} className={`${navClass} ${active ? 'bg-[#edf4f8] font-semibold text-[var(--tradenest-navy)]' : 'text-[var(--tradenest-text-secondary)]'}`}><Icon size={18} className="shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{label}</span></Link>;
+    return <Link key={href} href={href} onClick={() => onNavigate?.()} aria-current={active ? 'page' : undefined} className={`${navClass} ${active ? 'bg-[#edf4f8] font-semibold text-[var(--tradenest-navy)]' : 'text-[var(--tradenest-text-secondary)]'}`}><Icon size={18} className="shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{label}</span></Link>;
   }
 
   return (
     <div className="flex min-h-full min-w-0 flex-col gap-5">
       <div className="border-b border-[var(--tradenest-border)] px-2 pb-5"><Brand /></div>
-      <Link href={settings} onClick={onNavigate} className="flex min-w-0 items-center gap-3 rounded-[10px] border border-[var(--tradenest-border)] p-2.5 hover:bg-slate-50">
+      <Link href={settings} onClick={() => onNavigate?.()} className="flex min-w-0 items-center gap-3 rounded-[10px] border border-[var(--tradenest-border)] p-2.5 hover:bg-slate-50">
         <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#eaf4f1] font-semibold text-[#22685d]">{initials(user.name)}</span>
         <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-[var(--tradenest-navy)]">{user.name}</span><span className="block text-xs text-[var(--tradenest-text-secondary)]">{roleNames[user.role]}</span></span>
         <ChevronRight size={15} className="shrink-0 text-slate-400" aria-hidden="true" />
@@ -100,14 +100,14 @@ function NavigationContent({ user, pathname, onNavigate }: NavProps) {
         <nav aria-label="Main navigation" className="grid gap-1">{linksByRole[user.role].map(navLink)}</nav>
       </div>
       <div className="mt-auto grid gap-1 pt-3">
-        <Link href={user.role === 'BUYER' ? '/payments' : user.role === 'SELLER' ? '/seller/escrow' : '/admin/escrow'} onClick={onNavigate} className="mb-2 flex items-center gap-2 rounded-[10px] border border-[#f1e7cc] bg-[#fffaf0] p-3">
+        <Link href={user.role === 'BUYER' ? '/payments' : user.role === 'SELLER' ? '/seller/escrow' : '/admin/escrow'} onClick={() => onNavigate?.()} className="mb-2 flex items-center gap-2 rounded-[10px] border border-[#f1e7cc] bg-[#fffaf0] p-3">
           <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#fff1cf] text-[var(--tradenest-gold-ink)]"><ShieldCheck size={17} aria-hidden="true" /></span>
           <span className="min-w-0 flex-1"><span className="block text-xs font-semibold text-[#5b4c2d]">TradeNest protection</span><span className="block text-[11px] text-[var(--tradenest-gold-ink)]">Payment & escrow details</span></span><ChevronRight size={14} className="shrink-0 text-[var(--tradenest-gold-ink)]" aria-hidden="true" />
         </Link>
         <nav aria-label="Account navigation" className="grid gap-1">
           {navLink({ href: settings, label: 'Settings', icon: Settings })}
           {navLink({ href: '/notifications', label: 'Notifications', icon: Bell })}
-          {user.role !== 'BUYER' ? <Link href="/explore" onClick={onNavigate} className={`${navClass} text-[var(--tradenest-text-secondary)]`}><Store size={18} aria-hidden="true" />Browse marketplace</Link> : null}
+          {user.role !== 'BUYER' ? <Link href="/explore" onClick={() => onNavigate?.()} className={`${navClass} text-[var(--tradenest-text-secondary)]`}><Store size={18} aria-hidden="true" />Browse marketplace</Link> : null}
         </nav>
         <button type="button" aria-label={signingOut ? 'Signing out…' : 'Sign out'} disabled={signingOut} onClick={() => void signOut()} className="mt-2 flex min-h-11 items-center gap-3 border-t border-[var(--tradenest-border)] px-2 pt-4 text-left text-sm hover:text-[var(--tradenest-danger-ink)] disabled:opacity-60">
           <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-[#d9e9e8] text-xs font-bold text-[#1e6a68]">{initials(user.name)}</span>

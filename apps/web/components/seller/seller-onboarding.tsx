@@ -27,9 +27,10 @@ export function SellerOnboarding({ onComplete }: { onComplete: () => void }) {
   const submitting = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const name = storeName.trim();
+  const currentStep = steps[step] ?? steps[0];
 
   function move(next: number) {
-    if (submitting.current) return;
+    if (submitting.current || !Number.isInteger(next) || next < 0 || next >= steps.length) return;
     setStep(next);
     setError(null);
     if (next < 2) setAccepted(false);
@@ -81,8 +82,8 @@ export function SellerOnboarding({ onComplete }: { onComplete: () => void }) {
         </aside>
         <section className="so-main" aria-labelledby="so-step-heading">
           <div className="so-progress"><span>STEP {step + 1} OF {steps.length}</span><div aria-hidden="true">{steps.map((item, index) => <span key={item.title} className={index <= step ? 'filled' : ''} />)}</div></div>
-          <h2 id="so-step-heading" ref={heading} tabIndex={-1}>{steps[step].heading}</h2>
-          <p className="so-intro">{steps[step].intro}</p>
+          <h2 id="so-step-heading" ref={heading} tabIndex={-1}>{currentStep.heading}</h2>
+          <p className="so-intro">{currentStep.intro}</p>
           <form onSubmit={submit} className="so-form" aria-busy={busy}>
             {step === 0 && <>
               <label className="so-field">Shop name <span>Required</span><input name="storeName" required maxLength={200} value={storeName} placeholder="e.g. Willow & Clay" onChange={(event) => { setStoreName(event.target.value); setAccepted(false); setError(null); }} /><small>You can change your store name later in Settings.</small></label>

@@ -11,7 +11,7 @@ import { useSession } from './session-provider';
 import { Card } from './ui/card';
 
 /** Product information is read from the public catalog; cart mutations remain backend-validated. */
-export function ProductCard({ product, categoryName }: { product: Product; categoryName?: string }) {
+export function ProductCard({ product, categoryName }: { product: Product; categoryName?: string | undefined }) {
   const { user } = useSession();
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);

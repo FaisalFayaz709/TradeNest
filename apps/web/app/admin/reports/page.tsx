@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowRight, ChartNoAxesCombined, CreditCard, Download, Package, ShieldCheck, ShoppingBag, Store, Users, Wallet } from 'lucide-react';
+import { ArrowRight, BarChart3, CreditCard, Download, Package, ShieldCheck, ShoppingBag, Store, Users, Wallet } from 'lucide-react';
 import { AdminShell } from '@/components/admin/admin-shell';
 import { MetricCard } from '@/components/workspace-primitives';
 import { ErrorNotice } from '@/components/error-notice';
@@ -15,7 +15,7 @@ import '@/components/admin/review-tools.css';
 
 type Report = { dashboard:AdminDashboard; orders:OrderSummary[]; payments:Payment[]; escrows:Escrow[]; capturedAt:string };
 const sections = [
-  { id:'marketplace', label:'Marketplace', description:'Order demand and fulfillment', icon:ChartNoAxesCombined },
+  { id:'marketplace', label:'Marketplace', description:'Order demand and fulfillment', icon:BarChart3 },
   { id:'financial', label:'Financial', description:'Payments and escrow states', icon:Wallet },
   { id:'sellers', label:'Sellers', description:'Community and catalog totals', icon:Store },
   { id:'trust', label:'Trust & safety', description:'Disputes and risk assessments', icon:ShieldCheck },
@@ -35,7 +35,7 @@ export default function AdminReportsPage(){
   useEffect(()=>{let active=true;void Promise.all([apiData<AdminDashboard>('admin/dashboard'),apiCollection<OrderSummary>('admin/orders?page=1&limit=100'),apiCollection<Payment>('admin/payments?page=1&limit=100'),apiCollection<Escrow>('admin/escrows?page=1&limit=100')]).then(([dashboard,orders,payments,escrows])=>{if(active)setData({dashboard,orders:orders.data,payments:payments.data,escrows:escrows.data,capturedAt:new Date().toISOString()});}).catch(v=>{if(active)setError(v instanceof Error?v.message:'Could not build report.');});return()=>{active=false;};},[]);
   return <AdminShell title="Reports" description="Explore marketplace performance, financial records and trust signals." action={<Button variant="outline" disabled={!data} onClick={()=>{if(data)exportSnapshot(data);}}><Download size={16}/> Export snapshot</Button>}>
   {error?<ErrorNotice message={error}/>:!data?<LoadingState label="Building report…"/>:<div className="tn-review-page">
-    <div className="tn-review-hero"><p className="tn-review-kicker"><ChartNoAxesCombined size={16}/> MARKETPLACE INTELLIGENCE</p><h2>Clarity in the numbers.<br/><em>Confidence in the decisions.</em></h2><p>A read-only operational snapshot of the marketplace, based on the existing reporting sources.</p><div className="tn-report-meta"><span>Snapshot received: {new Date(data.capturedAt).toLocaleString()}</span><span>Up to 100 records per status collection</span></div></div>
+    <div className="tn-review-hero"><p className="tn-review-kicker"><BarChart3 size={16}/> MARKETPLACE INTELLIGENCE</p><h2>Clarity in the numbers.<br/><em>Confidence in the decisions.</em></h2><p>A read-only operational snapshot of the marketplace, based on the existing reporting sources.</p><div className="tn-report-meta"><span>Snapshot received: {new Date(data.capturedAt).toLocaleString()}</span><span>Up to 100 records per status collection</span></div></div>
     <nav className="tn-report-sections" aria-label="Report sections">{sections.map(s=><button key={s.id} type="button" aria-pressed={section===s.id} onClick={()=>setSection(s.id)}><s.icon size={20}/><strong>{s.label}</strong><small>{s.description}</small></button>)}</nav>
     {section==='marketplace'&&<><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"><MetricCard label="Orders placed" value={data.dashboard.counts.orders} icon={<ShoppingBag/>} editorial/><MetricCard label="Registered users" value={data.dashboard.counts.users} icon={<Users/>} tone="teal" editorial/><MetricCard label="Seller profiles" value={data.dashboard.counts.sellers} icon={<Store/>} tone="gold" editorial/><MetricCard label="Product listings" value={data.dashboard.counts.products} icon={<Package/>} editorial/></div><Breakdown title="Order status" values={count(data.orders.map(x=>x.status))} loaded={data.orders.length} total={data.dashboard.counts.orders}/><Link className="tn-review-link" href="/admin/orders">Inspect order records <ArrowRight size={16}/></Link></>}
     {section==='financial'&&<><div className="grid gap-3 sm:grid-cols-2"><MetricCard label="Payment records" value={data.dashboard.counts.payments} icon={<CreditCard/>} editorial/><MetricCard label="Escrow records" value={data.dashboard.counts.escrows} icon={<ShieldCheck/>} tone="gold" editorial/></div><div className="grid gap-4 lg:grid-cols-2"><Breakdown title="Payment status" values={count(data.payments.map(x=>x.status))} loaded={data.payments.length} total={data.dashboard.counts.payments}/><Breakdown title="Escrow status" values={count(data.escrows.map(x=>x.status))} loaded={data.escrows.length} total={data.dashboard.counts.escrows}/></div><Link className="tn-review-link" href="/admin/payments">Inspect financial records <ArrowRight size={16}/></Link></>}

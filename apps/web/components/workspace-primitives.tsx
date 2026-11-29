@@ -5,7 +5,7 @@ import { Card } from './ui/card';
 type WorkspaceHeadingProps = {
   kicker?: string;
   title: string;
-  description?: string;
+  description?: string | undefined;
   actions?: ReactNode;
   className?: string;
 };
