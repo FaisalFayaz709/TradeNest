@@ -72,35 +72,39 @@ async function createSellerProduct(page: Page): Promise<ProductPayload> {
       && response.request().method() === 'POST'
       && !response.url().includes('/images'),
   );
-  await page.getByLabel('Name').fill(name);
-  await page.getByLabel('SKU').fill(`E2E-${suffix}`);
-  await page.getByLabel('Category').selectOption({ label: 'E2E Category' });
-  await page.getByLabel('Price').fill('49.99');
-  await page.getByLabel('Opening stock').fill('8');
-  await page.getByLabel('Description').fill('Deterministic Playwright product used to exercise the complete TradeNest commerce lifecycle.');
-  await page.getByRole('button', { name: 'Create DRAFT' }).click();
+  await page.getByRole('button', { name: 'Add product' }).first().click();
+  const createForm = page.getByRole('form', { name: 'New product' });
+  await createForm.getByLabel('Name').fill(name);
+  await createForm.getByLabel('SKU').fill(`E2E-${suffix}`);
+  await createForm.getByLabel('Category').selectOption({ label: 'E2E Category' });
+  await createForm.getByLabel('Price').fill('49.99');
+  await createForm.getByLabel('Opening stock').fill('8');
+  await createForm.getByLabel('Description').fill('Deterministic Playwright product used to exercise the complete TradeNest commerce lifecycle.');
+  await createForm.getByRole('button', { name: 'Create draft' }).click();
   const created = await responsePromise;
   expect(created.ok()).toBeTruthy();
   const payload = (await created.json()) as { data: ProductPayload };
 
-  const productCard = page.getByText(name, { exact: true }).locator('xpath=ancestor::*[contains(@class,"rounded")][1]');
+  const productCard = page.getByTestId(`seller-product-${payload.data.id}`);
+  const productEditor = page.getByTestId(`seller-product-editor-${payload.data.id}`);
   await expect(page.getByText(name, { exact: true })).toBeVisible();
   const publishResponse = page.waitForResponse((response) =>
     response.url().includes(`/api/tradenest/products/${payload.data.id}/publish`) && response.request().method() === 'POST',
   );
-  await productCard.getByRole('button', { name: 'Publish' }).click();
+  await productCard.getByRole('button', { name: 'Manage' }).click();
+  await productEditor.getByRole('button', { name: 'Publish' }).click();
   expect((await publishResponse).ok()).toBeTruthy();
-  await expect(page.getByText(name, { exact: true }).locator('xpath=ancestor::*[contains(@class,"rounded")][1]')).toContainText('ACTIVE');
+  await expect(productCard).toContainText('ACTIVE');
 
   await page.goto('/seller/inventory');
-  const inventoryRow = page.getByText(name, { exact: true }).locator('xpath=ancestor::*[contains(@class,"rounded")][1]');
+  const inventoryRow = page.getByTestId(`seller-inventory-${payload.data.id}`);
   await inventoryRow.getByLabel('Available quantity').fill('8');
   const inventoryResponse = page.waitForResponse((response) =>
     response.url().includes(`/api/tradenest/products/${payload.data.id}/inventory`) && response.request().method() === 'PATCH',
   );
   await inventoryRow.getByRole('button', { name: 'Save' }).click();
   expect((await inventoryResponse).ok()).toBeTruthy();
-  await expect(page.getByText(name, { exact: true }).locator('xpath=ancestor::*[contains(@class,"rounded")][1]')).toContainText('current available 8');
+  await expect(inventoryRow).toContainText('8 units');
   return payload.data;
 }
 

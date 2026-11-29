@@ -479,3 +479,42 @@ a[href] {
 .tn-seller-ai-icon { margin-bottom: 12px; }
 @container (min-width: 820px) { .tn-seller-metrics { grid-template-columns: repeat(4,minmax(0,1fr)); } .tn-seller-overview-grid { grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); } }
 @container (max-width: 360px) { .tn-seller-metrics { grid-template-columns: 1fr; } }
+
+/* Seller catalog and inventory — prototype-inspired management tables. */
+.tn-catalog-workspace { display: grid; gap: 18px; min-width: 0; container-type: inline-size; }
+.tn-catalog-primary { background: #0c756c; color: white; border-color: #0c756c; }
+.tn-catalog-primary:hover { background: #095f58; }
+.tn-catalog-panel { min-width: 0; overflow: hidden; border-radius: 10px; }
+.tn-catalog-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; }
+.tn-catalog-controls > [role=group] { background: #f3f6f3; }
+.tn-catalog-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; color: #64756e; font-size: 12px; border-top: 1px solid #e8ede9; }
+.tn-catalog-select { min-height: 36px; border: 1px solid #dce5df; border-radius: 7px; background: white; color: #405b54; padding: 5px 8px; font-size: 12px; }
+.tn-catalog-table-wrap { max-width: 100%; overflow-x: auto; }
+.tn-catalog-table { width: 100%; min-width: 740px; text-align: left; border-collapse: collapse; font-size: 13px; color: #40565a; }
+.tn-catalog-table th { padding: 12px 16px; background: #f6f8f6; border-block: 1px solid #e9eeea; color: #65766f; font-weight: 650; font-size: 11px; letter-spacing: .055em; text-transform: uppercase; white-space: nowrap; }
+.tn-catalog-table td { padding: 14px 16px; border-bottom: 1px solid #edf0ed; vertical-align: middle; }
+.tn-catalog-table tbody tr:hover { background: #f9fbf9; }
+.tn-catalog-product { display: flex; gap: 11px; align-items: center; min-width: 185px; }
+.tn-catalog-product > div { min-width: 0; max-width: 240px; overflow-wrap: anywhere; }
+.tn-catalog-product strong { display: block; color: #24444a; font-weight: 650; }
+.tn-catalog-product small { display: block; margin-top: 4px; color: #65766f; font-size: 11px; }
+.tn-catalog-thumbnail { display: grid; place-items: center; width: 52px; height: 52px; flex: 0 0 52px; background: #e8f0e9; color: #647c70; border-radius: 8px; overflow: hidden; }
+.tn-catalog-price { color: #203e4d; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tn-catalog-low { color: #a06420; font-weight: 600; }
+.tn-catalog-detail[hidden] { display: none; }
+.tn-catalog-detail > td { background: #f6f9f6; }
+.tn-catalog-editor { border-radius: 9px; background: white; }
+.tn-catalog-detail .tn-catalog-editor { padding: 16px; border: 1px solid #e2e9e3; }
+.tn-catalog-editor h2 { font: 400 26px/1.2 var(--tn-font-editorial); color: #18384a; margin: 6px 0; }
+.tn-catalog-empty { display: grid; justify-items: center; gap: 9px; padding: 36px 16px; text-align: center; color: #64756e; font-size: 13px; }
+.tn-catalog-empty strong { color: #294b4a; font-size: 16px; }
+.tn-catalog-footer { min-height: 44px; }
+.tn-catalog-alert { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 9px; border: 1px solid #eadcc1; background: #fff8e9; color: #80591d; font-size: 13px; }
+.tn-catalog-alert > div { flex: 1; min-width: 120px; }
+.tn-catalog-alert p { font-size: 12px; margin-top: 3px; }
+.tn-stock-badge { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; border-radius: 99px; padding: 5px 9px; background: #e8f5ee; color: #216a57; font-size: 11px; font-weight: 650; }
+.tn-stock-badge i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.tn-stock-badge.low { background: #fbf1dc; color: #916017; }
+.tn-stock-badge.out { background: #fbecea; color: #a14335; }
+.tn-stock-form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 255px; }
+@container (max-width: 560px) { .tn-catalog-controls { padding: 12px; } .tn-catalog-caption { padding: 10px 12px; } }
